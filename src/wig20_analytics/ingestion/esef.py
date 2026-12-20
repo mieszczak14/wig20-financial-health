@@ -192,7 +192,9 @@ def _zip_rows(zf: zipfile.ZipFile, label: str) -> list[dict[str, Any]]:
     names = [
         n
         for n in zf.namelist()
-        if n.lower().endswith(_REPORT_SUFFIXES) and "reports" in PurePosixPath(n).parts[:-1]
+        # some packages were zipped with "\" separators, which zipfile normalizes on Windows only
+        if n.lower().endswith(_REPORT_SUFFIXES)
+        and "reports" in PurePosixPath(n.replace("\\", "/")).parts[:-1]
     ]
     if names:
         rows: list[dict[str, Any]] = []

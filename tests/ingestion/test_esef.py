@@ -194,3 +194,13 @@ def test_package_two_levels_deep_beside_a_non_package_zip(package: Path, tmp_pat
         zf.write(middle, "a/middle.zip")
         zf.write(noise, "a/noise.zip")
     assert esef.extract_facts(outer).equals(esef.extract_facts(package))
+
+
+def test_backslash_separators_in_zip_are_read(tmp_path: Path) -> None:
+    # some 2020 packages store "pkg\reports\x.xhtml"; zipfile normalizes it on Windows only (fails in CI)
+    path = tmp_path / "backslash.zip"
+    with zipfile.ZipFile(path, "w") as zf:
+        zf.write(FIXTURES / "esef" / "report.xhtml", "pkg/reports/report.xhtml")
+    path.write_bytes(path.read_bytes().replace(b"pkg/reports/report.xhtml", rb"pkg\reports\report.xhtml"))
+    df = esef.extract_facts(path)
+    assert _fact(df, "ifrs-full:Assets", "c-inst-2024")["value"] == 1_234_000

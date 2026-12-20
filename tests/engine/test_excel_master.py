@@ -1,5 +1,6 @@
 """Excel Master generator: structure and formulas only (offline, no Excel COM)."""
 
+import re
 import sys
 from pathlib import Path
 
@@ -220,4 +221,5 @@ def test_cli_excel_command_offers_no_recalc() -> None:
 
     from wig20_analytics.cli import app
 
-    assert "--no-recalc" in CliRunner().invoke(app, ["excel", "--help"]).output
+    help_text = CliRunner().invoke(app, ["excel", "--help"]).output
+    assert "--no-recalc" in re.sub(r"\x1b\[[0-9;]*m", "", help_text)  # CI forces Rich colours
