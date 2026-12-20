@@ -1,0 +1,4 @@
+{"chart":{"result":[{"meta":{"currency":"PLN","symbol":"FAKE.WA","exchangeTimezoneName":"Europe/Warsaw","gmtoffset":3600},
+"timestamp":[1735804800,1735891200,1736150400,1736292600],
+"indicators":{"quote":[{"open":[10.0,10.5,11.0,11.5],"high":[10.8,11.2,11.9,12.4],"low":[9.9,10.4,10.9,11.4],"close":[10.5,11.0,null,12.0],"volume":[1000,2000,null,3000]}],
+"adjclose":[{"adjclose":[9.5,10.0,null,11.0]}]}}],"error":null}}

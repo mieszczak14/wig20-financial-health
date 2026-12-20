@@ -1,0 +1,64 @@
+name: Refresh data
+
+# Weekdays after the Warsaw session (17:30 UTC = 18:30 CET). Commits the curated Parquet files that
+# Power BI reads from this repo; exchange prices and index weights stay in the private Actions cache.
+on:
+  schedule:
+    - cron: "30 17 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.13"
+          enable-cache: true
+      - name: Restore downloads and last market data
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            data/raw
+            data/curated/prices_daily.parquet
+            data/curated/market_summary.parquet
+            data/curated/index_snapshots.parquet
+          key: refresh-${{ github.run_id }}
+          restore-keys: refresh-
+      - run: uv sync --frozen
+      - name: Keep a copy of the published data
+        run: cp -r data/curated "$RUNNER_TEMP/published"
+      - name: Refresh
+        run: uv run wig20 refresh --verbose
+      - name: Save downloads even if a later step fails
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/raw
+            data/curated/prices_daily.parquet
+            data/curated/market_summary.parquet
+            data/curated/index_snapshots.parquet
+          key: refresh-${{ github.run_id }}
+      - name: Validate
+        run: |
+          uv run wig20 validate
+          uv run python scripts/refresh_guard.py "$RUNNER_TEMP/published" data/curated
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/curated
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "data: refresh $(date -u +%Y-%m-%d)"
+          git pull --rebase
+          git push

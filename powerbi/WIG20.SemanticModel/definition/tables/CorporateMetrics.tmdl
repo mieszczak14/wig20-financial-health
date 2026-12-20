@@ -1,0 +1,234 @@
+table CorporateMetrics
+	lineageTag: eb7d41c6-eacd-520e-a451-1220ea258cff
+
+	column ticker
+		dataType: string
+		isHidden
+		lineageTag: 5ba5e6ba-aa42-5a7e-9578-05d7dd048dbe
+		summarizeBy: none
+		sourceColumn: ticker
+
+	column fiscal_year
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b758d8f8-99fc-5aa8-b9fc-518b39f50998
+		summarizeBy: none
+		sourceColumn: fiscal_year
+
+	column variant
+		dataType: string
+		isHidden
+		lineageTag: 152da3bf-a336-5ce8-bf6f-bfdabefa3c26
+		summarizeBy: none
+		sourceColumn: variant
+
+	column ebitda
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 24198ab8-7df7-5b50-ac24-a5e0d0e90c35
+		summarizeBy: none
+		sourceColumn: ebitda
+
+	column net_debt
+		dataType: double
+		formatString: #,0.0
+		lineageTag: de0ce959-600d-5f08-8255-99eebda6d116
+		summarizeBy: none
+		sourceColumn: net_debt
+
+	column fcf
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 257dbd97-4e0f-551f-b327-cd77639b754f
+		summarizeBy: none
+		sourceColumn: fcf
+
+	column ebitda_margin
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 9e89af82-7031-53e8-bcac-57f16ffedb5f
+		summarizeBy: none
+		sourceColumn: ebitda_margin
+
+	column ebit_margin
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 1b39b3da-3b3f-59c2-a58f-faaa3d85f89e
+		summarizeBy: none
+		sourceColumn: ebit_margin
+
+	column ros
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 820a7654-df7b-5b33-b99d-23e29106b629
+		summarizeBy: none
+		sourceColumn: ros
+
+	column roa
+		dataType: double
+		formatString: 0.0%
+		lineageTag: cf55b327-3d2b-530b-b8c1-f885b0d42982
+		summarizeBy: none
+		sourceColumn: roa
+
+	column roe
+		dataType: double
+		formatString: 0.0%
+		lineageTag: e4f76327-ebb7-5d7c-8c86-1f8f9f99bb5e
+		summarizeBy: none
+		sourceColumn: roe
+
+	column current_ratio
+		dataType: double
+		formatString: #,0.00\x
+		lineageTag: 7220eb63-e460-5533-9a2b-20edde1f77fc
+		summarizeBy: none
+		sourceColumn: current_ratio
+
+	column quick_ratio
+		dataType: double
+		formatString: #,0.00\x
+		lineageTag: 2dbfe376-f14b-5246-b99d-b60bc594d190
+		summarizeBy: none
+		sourceColumn: quick_ratio
+
+	column debt_ratio
+		dataType: double
+		formatString: 0.0%
+		lineageTag: d70df83a-6cab-5edd-beb1-584ec2bdc438
+		summarizeBy: none
+		sourceColumn: debt_ratio
+
+	column net_debt_to_ebitda
+		dataType: double
+		formatString: #,0.00\x
+		lineageTag: 613e848b-fc9c-509e-ba99-f0d9a175139e
+		summarizeBy: none
+		sourceColumn: net_debt_to_ebitda
+
+	column net_debt_to_equity
+		dataType: double
+		formatString: #,0.00\x
+		lineageTag: 92cea61c-a32e-53f1-8e69-4425ce0a1ff9
+		summarizeBy: none
+		sourceColumn: net_debt_to_equity
+
+	column interest_cover
+		dataType: double
+		formatString: #,0.00\x
+		lineageTag: 85eb5674-c70a-5c24-a810-50865a791a5c
+		summarizeBy: none
+		sourceColumn: interest_cover
+
+	column fcf_conversion
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 7cc9ff21-ae84-5cd2-adf1-63bfbe38d964
+		summarizeBy: none
+		sourceColumn: fcf_conversion
+
+	column dupont_tax_burden
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 45ebdd91-cce2-5d1d-a369-fc77c5accbd7
+		summarizeBy: none
+		sourceColumn: dupont_tax_burden
+
+	column dupont_interest_burden
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 4de47df4-a1fe-5ee2-81ed-7515c0b94b4d
+		summarizeBy: none
+		sourceColumn: dupont_interest_burden
+
+	column dupont_ebit_margin
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 5fbd5024-caf7-58e2-a53f-ac320f5355be
+		summarizeBy: none
+		sourceColumn: dupont_ebit_margin
+
+	column dupont_asset_turnover
+		dataType: double
+		formatString: #,0.00\x
+		lineageTag: 2ac9e5db-a631-5da6-8066-ed0c79ab8b21
+		summarizeBy: none
+		sourceColumn: dupont_asset_turnover
+
+	column dupont_equity_multiplier
+		dataType: double
+		formatString: #,0.00\x
+		lineageTag: a19ad5c3-e025-5f57-95e0-e68f6fa76703
+		summarizeBy: none
+		sourceColumn: dupont_equity_multiplier
+
+	column dupont_roe
+		dataType: double
+		formatString: 0.0%
+		lineageTag: b6804538-ac5b-5354-b597-72bdc1904d0d
+		summarizeBy: none
+		sourceColumn: dupont_roe
+
+	column invested_capital
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 35fd5faa-fdee-5564-a790-d6553a1a5af1
+		summarizeBy: none
+		sourceColumn: invested_capital
+
+	column roic
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 80134c26-ea2e-5f99-9d2c-9b0473d76c12
+		summarizeBy: none
+		sourceColumn: roic
+
+	column altman_z2
+		dataType: double
+		formatString: 0.00
+		lineageTag: 87d2e14e-ff3f-58bf-a91f-7b20438a605e
+		summarizeBy: none
+		sourceColumn: altman_z2
+
+	column altman_zone
+		dataType: string
+		lineageTag: d2add3be-7473-549d-92d0-92b851c32d6d
+		summarizeBy: none
+		sourceColumn: altman_zone
+
+	column roe_flag
+		dataType: string
+		lineageTag: e89abc9c-706a-5374-b2a4-a3cd15a36b1a
+		summarizeBy: none
+		sourceColumn: roe_flag
+
+	column lease_basis
+		dataType: string
+		lineageTag: b9c86ecd-95dd-5e68-878b-450f6412d889
+		summarizeBy: none
+		sourceColumn: lease_basis
+
+	column wacc
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 2b54d344-2d27-5efd-9ebf-90cd3178877b
+		summarizeBy: none
+		sourceColumn: wacc
+
+	column roic_minus_wacc
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 525e6ad0-88db-5e1c-a92a-1eb244ea5458
+		summarizeBy: none
+		sourceColumn: roic_minus_wacc
+
+	partition CorporateMetrics = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(ReadFile("corporate_metrics.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"ticker", type text}, {"fiscal_year", Int64.Type}, {"variant", type text}, {"ebitda", type number}, {"net_debt", type number}, {"fcf", type number}, {"ebitda_margin", type number}, {"ebit_margin", type number}, {"ros", type number}, {"roa", type number}, {"roe", type number}, {"current_ratio", type number}, {"quick_ratio", type number}, {"debt_ratio", type number}, {"net_debt_to_ebitda", type number}, {"net_debt_to_equity", type number}, {"interest_cover", type number}, {"fcf_conversion", type number}, {"dupont_tax_burden", type number}, {"dupont_interest_burden", type number}, {"dupont_ebit_margin", type number}, {"dupont_asset_turnover", type number}, {"dupont_equity_multiplier", type number}, {"dupont_roe", type number}, {"invested_capital", type number}, {"roic", type number}, {"altman_z2", type number}, {"altman_zone", type text}, {"roe_flag", type text}, {"lease_basis", type text}, {"wacc", type number}, {"roic_minus_wacc", type number}})
+				in
+				    Typed
+

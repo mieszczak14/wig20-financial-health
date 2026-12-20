@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xbrli="http://www.xbrl.org/2003/instance"
+           xmlns:ext="http://example.invalid/ext" targetNamespace="http://example.invalid/ext" elementFormDefault="qualified">
+  <xs:element id="ext_CustomMetric" name="CustomMetric" type="xbrli:decimalItemType" substitutionGroup="xbrli:item" xbrli:periodType="instant"/>
+  <xs:element id="my_ext_Foo" name="Foo" type="xbrli:monetaryItemType" substitutionGroup="xbrli:item" xbrli:periodType="duration"/>
+</xs:schema>

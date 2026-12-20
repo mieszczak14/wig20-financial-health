@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "WIG20"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "3c9a1e52-7b64-4d0f-8a2e-61f4c0b7d915"
+  }
+}

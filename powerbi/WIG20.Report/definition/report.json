@@ -1,0 +1,88 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.5.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY24SU10",
+      "reportVersionAtImport": {
+        "visual": "1.8.95",
+        "report": "2.0.95",
+        "page": "1.3.95"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "WIG20Light.json",
+      "reportVersionAtImport": {
+        "visual": "1.8.95",
+        "report": "2.0.95",
+        "page": "1.3.95"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "publicCustomVisuals": [
+    "deneb7E15AEF80B9E4D4F8E12924291ECE89A"
+  ],
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY24SU10",
+          "path": "BaseThemes/CY24SU10.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "WIG20Light.json",
+          "path": "WIG20Light.json",
+          "type": "CustomTheme"
+        },
+        {
+          "name": "hero_cover.jpg",
+          "path": "hero_cover.jpg",
+          "type": "Image"
+        },
+        {
+          "name": "hero_overview.jpg",
+          "path": "hero_overview.jpg",
+          "type": "Image"
+        },
+        {
+          "name": "hero_corporates.jpg",
+          "path": "hero_corporates.jpg",
+          "type": "Image"
+        },
+        {
+          "name": "hero_returns.jpg",
+          "path": "hero_returns.jpg",
+          "type": "Image"
+        },
+        {
+          "name": "hero_financials.jpg",
+          "path": "hero_financials.jpg",
+          "type": "Image"
+        },
+        {
+          "name": "hero_market.jpg",
+          "path": "hero_market.jpg",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true
+  },
+  "linguisticSchemaSyncVersion": 2
+}

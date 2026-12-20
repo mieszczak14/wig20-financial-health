@@ -1,0 +1,559 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "v033Table",
+  "position": {
+    "x": 24,
+    "y": 3064,
+    "z": 32,
+    "height": 300,
+    "width": 1232,
+    "tabOrder": 32
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Companies"
+                    }
+                  },
+                  "Property": "ticker"
+                }
+              },
+              "queryRef": "Companies.ticker",
+              "nativeQueryRef": "ticker",
+              "displayName": "Ticker"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Companies"
+                    }
+                  },
+                  "Property": "name"
+                }
+              },
+              "queryRef": "Companies.name",
+              "nativeQueryRef": "name",
+              "displayName": "Company"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Companies"
+                    }
+                  },
+                  "Property": "subtrack"
+                }
+              },
+              "queryRef": "Companies.subtrack",
+              "nativeQueryRef": "subtrack",
+              "displayName": "Subtrack"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Financials ROE"
+                }
+              },
+              "queryRef": "_Measures.Financials ROE",
+              "nativeQueryRef": "Financials ROE"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Financials ROA"
+                }
+              },
+              "queryRef": "_Measures.Financials ROA",
+              "nativeQueryRef": "Financials ROA"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Cost to Income"
+                }
+              },
+              "queryRef": "_Measures.Cost to Income",
+              "nativeQueryRef": "Cost to Income"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "NIM"
+                }
+              },
+              "queryRef": "_Measures.NIM",
+              "nativeQueryRef": "NIM"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Cost of Risk"
+                }
+              },
+              "queryRef": "_Measures.Cost of Risk",
+              "nativeQueryRef": "Cost of Risk"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Loans to Deposits"
+                }
+              },
+              "queryRef": "_Measures.Loans to Deposits",
+              "nativeQueryRef": "Loans to Deposits"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Tier 1 Ratio"
+                }
+              },
+              "queryRef": "_Measures.Tier 1 Ratio",
+              "nativeQueryRef": "Tier 1 Ratio"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Total Capital Ratio"
+                }
+              },
+              "queryRef": "_Measures.Total Capital Ratio",
+              "nativeQueryRef": "Total Capital Ratio"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Solvency II Ratio"
+                }
+              },
+              "queryRef": "_Measures.Solvency II Ratio",
+              "nativeQueryRef": "Solvency II Ratio"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Combined Ratio"
+                }
+              },
+              "queryRef": "_Measures.Combined Ratio",
+              "nativeQueryRef": "Combined Ratio"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Net Debt to Cash EBITDA"
+                }
+              },
+              "queryRef": "_Measures.Net Debt to Cash EBITDA",
+              "nativeQueryRef": "Net Debt to Cash EBITDA"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Companies"
+                  }
+                },
+                "Property": "ticker"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "74.9D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Companies.ticker"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "194.7D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Companies.name"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "74.9D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Companies.subtrack"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "74.9D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Financials ROE"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "74.9D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Financials ROA"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "74.9D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Cost to Income"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "74.9D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.NIM"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "74.9D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Cost of Risk"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "74.9D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Loans to Deposits"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "74.9D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Tier 1 Ratio"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "74.9D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Total Capital Ratio"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "74.9D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Solvency II Ratio"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "74.9D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Combined Ratio"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "74.9D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Net Debt to Cash EBITDA"
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'All financials, selected year'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'All financials, selected year'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "405fef7822a958678f84",
+        "type": "Categorical",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Companies"
+              }
+            },
+            "Property": "track"
+          }
+        },
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "c",
+              "Entity": "Companies",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "c"
+                          }
+                        },
+                        "Property": "track"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'financial'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      }
+    ]
+  }
+}

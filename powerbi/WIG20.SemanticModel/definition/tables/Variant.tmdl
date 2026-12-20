@@ -1,0 +1,36 @@
+table Variant
+	lineageTag: 711665a2-b360-53e4-88d9-9e2368c4c3ac
+
+	column Variant
+		dataType: string
+		lineageTag: a472c7df-e815-5a87-b392-ae9e1b067574
+		summarizeBy: none
+		sourceColumn: Variant
+		sortByColumn: 'Sort Order'
+
+	column 'Variant Key'
+		dataType: string
+		isHidden
+		lineageTag: f5a85d4d-2b3b-5954-98b3-6daf8b87c739
+		summarizeBy: none
+		sourceColumn: Variant Key
+
+	column 'Sort Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6735a604-d747-59f5-801b-2350e565c779
+		summarizeBy: none
+		sourceColumn: Sort Order
+
+	partition Variant = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        type table [Variant = text, #"Variant Key" = text, #"Sort Order" = Int64.Type],
+				        {{"Reported", "reported", 1}, {"Lease-adjusted", "lease_adjusted", 2}}
+				    )
+				in
+				    Source
+

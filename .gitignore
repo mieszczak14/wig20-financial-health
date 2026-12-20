@@ -1,0 +1,41 @@
+# Python / uv
+__pycache__/
+*.py[cod]
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+dist/
+build/
+*.egg-info/
+
+# Data: downloads stay local. Curated Parquet is published, except market data from
+# sources whose terms forbid redistribution (exchange prices and index weights).
+data/raw/
+data/curated/prices_daily.parquet
+data/curated/market_summary.parquet
+data/curated/index_snapshots.parquet
+
+# Power BI local caches
+powerbi/**/.pbi/localSettings.json
+powerbi/**/.pbi/cache.abf
+
+# Generated reports
+reports/*.docx
+reports/*.pdf
+reports/charts/
+reports/_writer/
+reports/facts.json
+excel/*.xlsx
+
+# Full-size banner photos (scripts/make_heroes.py input); credits stay in assets_src/LICENSE.md
+powerbi/assets_src/*.jpg
+
+# Local workspace and drafts
+.claude/
+CLAUDE.md
+linkedin/
+
+# OS
+Thumbs.db
+.DS_Store

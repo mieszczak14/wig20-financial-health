@@ -1,0 +1,60 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.2.0/schema.json",
+  "name": "pg01Overview",
+  "displayName": "Overview",
+  "displayOption": "FitToWidth",
+  "width": 1280,
+  "height": 3280,
+  "visualInteractions": [
+    {
+      "source": "v005SlicerYear",
+      "target": "v007SparkROEWIG20Median",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v005SlicerYear",
+      "target": "v009SparkEBITDAMarginWIG20Median",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v005SlicerYear",
+      "target": "v011SparkNetDebttoEBITDAWIG20Median",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v005SlicerYear",
+      "target": "v013SparkROICWIG20Median",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v005SlicerYear",
+      "target": "v015SparkFinancialsROEWIG20Median",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v005SlicerYear",
+      "target": "v024HeatRoe",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v005SlicerYear",
+      "target": "v025HeatFinRoe",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v005SlicerYear",
+      "target": "v026Medians",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v005SlicerYear",
+      "target": "v028Macro",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v005SlicerYear",
+      "target": "v029Fx",
+      "type": "NoFilter"
+    }
+  ]
+}

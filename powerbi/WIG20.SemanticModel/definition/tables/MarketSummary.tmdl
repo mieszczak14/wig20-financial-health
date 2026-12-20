@@ -1,0 +1,65 @@
+table MarketSummary
+	lineageTag: 436a1445-e01e-5b86-a52d-5cd7210d528f
+
+	column symbol
+		dataType: string
+		isHidden
+		lineageTag: 9e0f5efe-fd23-5842-b56c-78bbaf6348de
+		summarizeBy: none
+		sourceColumn: symbol
+
+	column last_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 378e05cc-e513-5fae-8909-d2e062d386c0
+		summarizeBy: none
+		sourceColumn: last_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column last_close
+		dataType: double
+		formatString: #,0.00
+		lineageTag: a8a693db-34a7-5aee-8d6a-c5c1e1d3cff8
+		summarizeBy: none
+		sourceColumn: last_close
+
+	column return_ytd
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 1472e0d1-e562-55da-8801-a883ae9b1f78
+		summarizeBy: none
+		sourceColumn: return_ytd
+
+	column return_1y
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 7bd46b09-5007-5274-b5a0-549bc4d464e2
+		summarizeBy: none
+		sourceColumn: return_1y
+
+	column high_52w
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 763f59c5-692a-57e6-8898-05b747bcc10f
+		summarizeBy: none
+		sourceColumn: high_52w
+
+	column low_52w
+		dataType: double
+		formatString: #,0.00
+		lineageTag: d62e2216-c628-5b7e-b7d0-26c49f714b02
+		summarizeBy: none
+		sourceColumn: low_52w
+
+	partition MarketSummary = m
+		mode: import
+		source =
+				let
+				    // exchange data is not redistributed: the GitHub repo has no such file, so that source loads an empty table;
+				    // a local folder must have it (run wig20 refresh), and any read error there still fails the refresh
+				    Source = if Text.StartsWith(DataFolder, "http") then (try Table.Buffer(Parquet.Document(ReadFile("market_summary.parquet"))) otherwise #table({"symbol", "last_date", "last_close", "return_ytd", "return_1y", "high_52w", "low_52w"}, {})) else Parquet.Document(ReadFile("market_summary.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"symbol", type text}, {"last_date", type date}, {"last_close", type number}, {"return_ytd", type number}, {"return_1y", type number}, {"high_52w", type number}, {"low_52w", type number}})
+				in
+				    Typed
+

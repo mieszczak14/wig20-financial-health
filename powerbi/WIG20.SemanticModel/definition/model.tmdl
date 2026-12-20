@@ -1,0 +1,33 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["DataFolder","Companies","Years","Date","Variant","CorporateMetrics","FinancialMetrics","WACC","Fundamentals","PricesDaily","FxDaily","Macro","MarketSummary","LTM","IndexSnapshots","DataQuality","MetaRefresh"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Companies
+ref table Years
+ref table Variant
+ref table Date
+ref table CorporateMetrics
+ref table FinancialMetrics
+ref table WACC
+ref table Fundamentals
+ref table PricesDaily
+ref table FxDaily
+ref table Macro
+ref table MarketSummary
+ref table LTM
+ref table IndexSnapshots
+ref table DataQuality
+ref table MetaRefresh
+ref table _Measures
+
+ref cultureInfo en-US
+

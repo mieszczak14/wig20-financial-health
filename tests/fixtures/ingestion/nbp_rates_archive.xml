@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<stopy_procentowe_archiwum data_publikacji="2015-03-04">
+  <pozycje obowiazuje_od="2024-01-10">
+    <pozycja id="ref" oprocentowanie="5,75" />
+    <pozycja id="lom" oprocentowanie="6,25" />
+  </pozycje>
+  <pozycje obowiazuje_od="2024-06-12">
+    <pozycja id="lom" oprocentowanie="6,00" />
+    <pozycja id="ref" oprocentowanie="5,50" />
+  </pozycje>
+  <pozycje obowiazuje_od="2025-03-05">
+    <pozycja id="ref" oprocentowanie="5,25" />
+  </pozycje>
+</stopy_procentowe_archiwum>

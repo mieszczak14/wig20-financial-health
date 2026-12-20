@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<stopy_procentowe data_publikacji="2025-06-01">
+    <tabela id="stoproc" naglowek="Stopa procentowa:" header="NBP base rates:">
+        <pozycja id="ref" nazwa="Stopa referencyjna" oprocentowanie="5,25" obowiazuje_od="2025-03-05" />
+        <pozycja id="lom" nazwa="Stopa lombardowa" oprocentowanie="5,75" obowiazuje_od="2025-03-05" />
+    </tabela>
+    <tabela id="storo" naglowek="Rezerwa" header="Reserve">
+        <pozycja id="rorepo" oprocentowanie="4,50" obowiazuje_od="2025-06-01" />
+    </tabela>
+</stopy_procentowe>

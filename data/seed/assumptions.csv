@@ -1,0 +1,4 @@
+key,value,unit,source,as_of,note
+tax_rate_pl,0.19,ratio,CIT Act (Poland),2026-01-01,statutory CIT rate used in NOPAT
+beta_window_years,5,years,project assumption,2026-12-19,weekly returns vs ETFBW20TR (Beta ETF WIG20TR)
+credit_spread_bps,150,bps,author assumption,2026-12-19,"cost of debt = NBP reference rate + spread; placeholder pending company-level spreads"

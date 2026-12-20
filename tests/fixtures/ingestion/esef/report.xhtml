@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ix="http://www.xbrl.org/2013/inlineXBRL"
+      xmlns:xbrli="http://www.xbrl.org/2003/instance" xmlns:xbrldi="http://xbrl.org/2006/xbrldi"
+      xmlns:iso4217="http://www.xbrl.org/2003/iso4217" xmlns:ifrs-full="http://xbrl.ifrs.org/taxonomy/2023-03-23/ifrs-full"
+      xmlns:ixt4="http://www.xbrl.org/inlineXBRL/transformation/2020-02-12" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xmlns:ext="http://example.invalid/ext">
+<body>
+<p><ix:nonNumeric name="ifrs-full:NameOfReportingEntity" contextRef="c-inst-2024">Fictional SA</ix:nonNumeric></p>
+<table>
+<tr><td>Assets</td>
+  <td><ix:nonFraction name="ifrs-full:Assets" contextRef="c-inst-2024" unitRef="u-pln" decimals="-3" scale="3" format="ixt4:num-dot-decimal">1,234</ix:nonFraction></td>
+  <td><ix:nonFraction name="ifrs-full:Assets" contextRef="c-inst-2023" unitRef="u-pln" decimals="-3" scale="3" format="ixt4:num-comma-decimal">1&#160;000,5</ix:nonFraction></td></tr>
+<tr><td>Assets again (consistent duplicate)</td>
+  <td><ix:nonFraction name="ifrs-full:Assets" contextRef="c-inst-2024" unitRef="u-pln" decimals="-3" scale="3">1234</ix:nonFraction></td></tr>
+<tr><td>Loss</td>
+  <td>(<ix:nonFraction name="ifrs-full:ProfitLoss" contextRef="c-dur-2024" unitRef="u-pln" decimals="-3" scale="3" sign="-" format="ixt4:num-dot-decimal">250</ix:nonFraction>)</td></tr>
+<tr><td>Zero via fixed-zero and zerodash</td>
+  <td><ix:nonFraction name="ifrs-full:Revenue" contextRef="c-dur-2024" unitRef="u-pln" decimals="-3" scale="3" format="ixt4:fixed-zero">-</ix:nonFraction></td>
+  <td><ix:nonFraction name="ifrs-full:CostOfSales" contextRef="c-dur-2024" unitRef="u-pln" decimals="-3" scale="3" format="ixt4:zerodash">-</ix:nonFraction></td></tr>
+<tr><td>Nil and nocontent are dropped</td>
+  <td><ix:nonFraction name="ifrs-full:Liabilities" contextRef="c-inst-2024" unitRef="u-pln" xsi:nil="true"/></td>
+  <td><ix:nonFraction name="ifrs-full:Inventories" contextRef="c-inst-2024" unitRef="u-pln" decimals="-3" format="ixt4:nocontent"></ix:nonFraction></td></tr>
+<tr><td>Dimensional equity</td>
+  <td><ix:nonFraction name="ifrs-full:Equity" contextRef="c-dim-2024" unitRef="u-pln" decimals="-3" scale="3">77</ix:nonFraction></td>
+  <td><ix:nonFraction name="ifrs-full:Equity" contextRef="c-typed-2024" unitRef="u-pln" decimals="-3" scale="3">11</ix:nonFraction></td></tr>
+<tr><td>Cash, EPS, num-unit-decimal</td>
+  <td><ix:nonFraction name="ifrs-full:CashAndCashEquivalents" contextRef="c-inst-2024" unitRef="u-pln" decimals="2" format="ixt4:num-dot-decimal">2,500.75</ix:nonFraction></td>
+  <td><ix:nonFraction name="ifrs-full:BasicEarningsLossPerShare" contextRef="c-dur-2024" unitRef="u-pln-share" decimals="2" format="ixt4:num-comma-decimal">0,15</ix:nonFraction></td>
+  <td><ix:nonFraction name="ext:UnitDecimal" contextRef="c-inst-2024" unitRef="u-pln" decimals="2" format="ixt4:num-unit-decimal">5 euro 20</ix:nonFraction></td></tr>
+<tr><td>Exact value (decimals INF)</td>
+  <td><ix:nonFraction name="ext:Exact" contextRef="c-inst-2024" unitRef="u-pln" decimals="INF">7</ix:nonFraction></td></tr>
+<tr><td>Nested</td>
+  <td><ix:nonFraction name="ifrs-full:OtherExpenseByNature" contextRef="c-dur-2024" unitRef="u-pln" decimals="0">4<ix:nonFraction name="ext:Inner" contextRef="c-dur-2024" unitRef="u-pln" decimals="0">2</ix:nonFraction></ix:nonFraction></td></tr>
+<tr><td>Conflicting duplicate (keeps first)</td>
+  <td><ix:nonFraction name="ext:CustomMetric" contextRef="c-inst-2024" unitRef="u-pure" decimals="0">100</ix:nonFraction></td>
+  <td><ix:nonFraction name="ext:CustomMetric" contextRef="c-inst-2024" unitRef="u-pure" decimals="0">5000</ix:nonFraction></td></tr>
+</table>
+<div style="display:none"><ix:header><ix:resources>
+  <xbrli:context id="c-inst-2024"><xbrli:entity><xbrli:identifier scheme="http://standards.iso.org/iso/17442">FAKE0000000000000000</xbrli:identifier></xbrli:entity><xbrli:period><xbrli:instant>2024-12-31</xbrli:instant></xbrli:period></xbrli:context>
+  <xbrli:context id="c-inst-2023"><xbrli:entity><xbrli:identifier scheme="http://standards.iso.org/iso/17442">FAKE0000000000000000</xbrli:identifier></xbrli:entity><xbrli:period><xbrli:instant>2023-12-31</xbrli:instant></xbrli:period></xbrli:context>
+  <xbrli:context id="c-dur-2024"><xbrli:entity><xbrli:identifier scheme="http://standards.iso.org/iso/17442">FAKE0000000000000000</xbrli:identifier></xbrli:entity><xbrli:period><xbrli:startDate>2024-01-01</xbrli:startDate><xbrli:endDate>2024-12-31</xbrli:endDate></xbrli:period></xbrli:context>
+  <xbrli:context id="c-dim-2024"><xbrli:entity><xbrli:identifier scheme="http://standards.iso.org/iso/17442">FAKE0000000000000000</xbrli:identifier><xbrli:segment><xbrldi:explicitMember dimension="ifrs-full:ComponentsOfEquityAxis">ifrs-full:RetainedEarningsMember</xbrldi:explicitMember></xbrli:segment></xbrli:entity><xbrli:period><xbrli:instant>2024-12-31</xbrli:instant></xbrli:period></xbrli:context>
+  <xbrli:context id="c-typed-2024"><xbrli:entity><xbrli:identifier scheme="http://standards.iso.org/iso/17442">FAKE0000000000000000</xbrli:identifier></xbrli:entity><xbrli:period><xbrli:instant>2024-12-31</xbrli:instant></xbrli:period><xbrli:scenario><xbrldi:typedMember dimension="ext:SegmentAxis"><ext:SegmentDomain>1</ext:SegmentDomain></xbrldi:typedMember></xbrli:scenario></xbrli:context>
+  <xbrli:unit id="u-pln"><xbrli:measure>iso4217:PLN</xbrli:measure></xbrli:unit>
+  <xbrli:unit id="u-pln-share"><xbrli:divide><xbrli:unitNumerator><xbrli:measure>iso4217:PLN</xbrli:measure></xbrli:unitNumerator><xbrli:unitDenominator><xbrli:measure>xbrli:shares</xbrli:measure></xbrli:unitDenominator></xbrli:divide></xbrli:unit>
+  <xbrli:unit id="u-pure"><xbrli:measure>xbrli:pure</xbrli:measure></xbrli:unit>
+</ix:resources></ix:header></div>
+</body>
+</html>

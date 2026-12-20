@@ -1,0 +1,22 @@
+table Years
+	lineageTag: 5060cb1c-fc39-55f5-bde3-c4545728990e
+
+	column fiscal_year
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: a8c8dbf5-5959-55aa-b004-a7ed0d0d2a75
+		summarizeBy: none
+		sourceColumn: fiscal_year
+
+	partition Years = m
+		mode: import
+		source =
+				let
+				    // M, not a DAX calculated table: a calculated table fed by Fundamentals, which relates back to it, made Desktop's Refresh fail with a cyclic reference
+				    Years = List.Buffer(Parquet.Document(ReadFile("fundamentals.parquet"))[fiscal_year]),
+				    First = List.Min(Years),
+				    Source = Table.FromColumns({List.Numbers(First, List.Max(Years) - First + 1)}, type table [fiscal_year = Int64.Type])
+				in
+				    Source
+

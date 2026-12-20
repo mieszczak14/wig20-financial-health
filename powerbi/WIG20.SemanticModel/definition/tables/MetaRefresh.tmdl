@@ -1,0 +1,61 @@
+table MetaRefresh
+	lineageTag: 9dfccf43-2a8b-5a24-a9ba-9b16b7e8812f
+
+	column refreshed_at
+		dataType: dateTime
+		formatString: yyyy-MM-dd HH:mm:ss
+		lineageTag: 8087e9c8-1268-599c-853e-44a5d923a67c
+		summarizeBy: none
+		sourceColumn: refreshed_at
+
+	column data_refreshed_through
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 0b7d6f06-8f45-565b-81d1-226b6352710e
+		summarizeBy: none
+		sourceColumn: data_refreshed_through
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column label
+		dataType: string
+		lineageTag: 33562dfe-bb64-5d89-b5b6-2aa84128e4ec
+		summarizeBy: none
+		sourceColumn: label
+
+	column package_version
+		dataType: string
+		lineageTag: d59773a4-ce8a-59dc-91ff-3ab2de7c9a34
+		summarizeBy: none
+		sourceColumn: package_version
+
+	column last_fiscal_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 2ff198dd-4b4d-5e0f-a4ba-adb6fa6a5bee
+		summarizeBy: none
+		sourceColumn: last_fiscal_year
+
+	column dq_errors
+		dataType: int64
+		formatString: #,0
+		lineageTag: 7b714b5b-21cc-5a67-ac07-5d92f6b3c28b
+		summarizeBy: none
+		sourceColumn: dq_errors
+
+	column dq_warnings
+		dataType: int64
+		formatString: #,0
+		lineageTag: 6af8e180-f6c8-5eba-acf4-d92237ba9cb2
+		summarizeBy: none
+		sourceColumn: dq_warnings
+
+	partition MetaRefresh = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(ReadFile("meta_refresh.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"refreshed_at", type datetime}, {"data_refreshed_through", type date}, {"label", type text}, {"package_version", type text}, {"last_fiscal_year", Int64.Type}, {"dq_errors", Int64.Type}, {"dq_warnings", Int64.Type}})
+				in
+				    Typed
+

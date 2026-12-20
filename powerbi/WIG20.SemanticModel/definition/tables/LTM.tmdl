@@ -1,0 +1,62 @@
+table LTM
+	lineageTag: ae277eba-72c1-5fc3-879e-691bc6ff61d2
+
+	column ticker
+		dataType: string
+		isHidden
+		lineageTag: 63d4988b-d41d-5e06-9659-aa5a58bf9e2d
+		summarizeBy: none
+		sourceColumn: ticker
+
+	column period_end
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 70c1e93a-75e3-5fb0-aafa-e0a6ee6ea70a
+		summarizeBy: none
+		sourceColumn: period_end
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column revenue
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 3b49ebe4-ec3a-53e9-b410-9f7d42ab7542
+		summarizeBy: none
+		sourceColumn: revenue
+
+	column ebitda
+		dataType: double
+		formatString: #,0.0
+		lineageTag: b589c2f9-3430-5886-b858-2a4f80535c88
+		summarizeBy: none
+		sourceColumn: ebitda
+
+	column net_income_parent
+		dataType: double
+		formatString: #,0.0
+		lineageTag: b29c677f-26ec-531b-adb1-689627165713
+		summarizeBy: none
+		sourceColumn: net_income_parent
+
+	column net_debt
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 07e76963-1240-58da-9fe1-26329daba009
+		summarizeBy: none
+		sourceColumn: net_debt
+
+	column method
+		dataType: string
+		lineageTag: 953ee3a7-b586-5fd7-a5f1-30cea03af631
+		summarizeBy: none
+		sourceColumn: method
+
+	partition LTM = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(ReadFile("ltm.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"ticker", type text}, {"period_end", type date}, {"revenue", type number}, {"ebitda", type number}, {"net_income_parent", type number}, {"net_debt", type number}, {"method", type text}})
+				in
+				    Typed
+

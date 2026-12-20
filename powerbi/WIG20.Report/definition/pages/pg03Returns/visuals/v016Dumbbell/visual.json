@@ -1,0 +1,229 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "v016Dumbbell",
+  "position": {
+    "x": 646.0,
+    "y": 1686,
+    "z": 15,
+    "height": 380,
+    "width": 610.0,
+    "tabOrder": 15
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Companies"
+                    }
+                  },
+                  "Property": "ticker"
+                }
+              },
+              "queryRef": "Companies.ticker",
+              "nativeQueryRef": "ticker"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Cost of Equity"
+                }
+              },
+              "queryRef": "_Measures.Cost of Equity",
+              "nativeQueryRef": "Cost of Equity"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "WACC"
+                }
+              },
+              "queryRef": "_Measures.WACC",
+              "nativeQueryRef": "WACC"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "ROIC"
+                }
+              },
+              "queryRef": "_Measures.ROIC",
+              "nativeQueryRef": "ROIC"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vegaLite'"
+                }
+              }
+            },
+            "renderMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'canvas'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"$schema\":\"https://vega.github.io/schema/vega-lite/v5.json\",\"data\":{\"name\":\"dataset\"},\"width\":\"container\",\"height\":\"container\",\"transform\":[{\"filter\":\"datum[''WACC''] != null && datum[''ROIC''] != null\"},{\"calculate\":\"datum[''ROIC''] - datum[''WACC'']\",\"as\":\"spread\"}],\"layer\":[{\"mark\":{\"type\":\"rule\",\"strokeWidth\":3,\"opacity\":0.6},\"encoding\":{\"y\":{\"field\":\"ticker\",\"type\":\"nominal\",\"sort\":{\"field\":\"spread\",\"op\":\"max\",\"order\":\"descending\"},\"axis\":{\"title\":null,\"domain\":false,\"ticks\":false}},\"x\":{\"field\":\"WACC\",\"type\":\"quantitative\",\"axis\":{\"title\":\"Rate\",\"format\":\".0%\"}},\"x2\":{\"field\":\"ROIC\"},\"color\":{\"condition\":{\"test\":\"datum.spread >= 0\",\"value\":\"#1BAF7A\"},\"value\":\"#EB6834\"}}},{\"transform\":[{\"fold\":[\"Cost of Equity\",\"WACC\",\"ROIC\"],\"as\":[\"key\",\"value\"]}],\"mark\":{\"type\":\"point\",\"filled\":true,\"size\":90,\"opacity\":1},\"encoding\":{\"y\":{\"field\":\"ticker\",\"type\":\"nominal\",\"sort\":{\"field\":\"spread\",\"op\":\"max\",\"order\":\"descending\"},\"axis\":{\"title\":null,\"domain\":false,\"ticks\":false}},\"x\":{\"field\":\"value\",\"type\":\"quantitative\",\"axis\":{\"title\":\"Rate\",\"format\":\".0%\"}},\"color\":{\"field\":\"key\",\"type\":\"nominal\",\"scale\":{\"domain\":[\"Cost of Equity\",\"WACC\",\"ROIC\"],\"range\":[\"#A5B4FC\",\"#6B7280\",\"#4F46E5\"]},\"legend\":{\"title\":null}},\"shape\":{\"field\":\"key\",\"type\":\"nominal\",\"scale\":{\"domain\":[\"Cost of Equity\",\"WACC\",\"ROIC\"],\"range\":[\"circle\",\"diamond\",\"circle\"]},\"legend\":{\"title\":null}},\"tooltip\":[{\"field\":\"ticker\",\"type\":\"nominal\",\"title\":\"Company\"},{\"field\":\"key\",\"type\":\"nominal\",\"title\":\"Rate\"},{\"field\":\"value\",\"type\":\"quantitative\",\"title\":\"Value\",\"format\":\".1%\"}]}}]}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"font\":\"Segoe UI\",\"view\":{\"stroke\":null},\"axis\":{\"labelFontSize\":10,\"titleFontSize\":10,\"labelColor\":\"#1F2937\",\"titleColor\":\"#6B7280\",\"gridColor\":\"#E5E7EB\",\"domainColor\":\"#9CA3AF\",\"tickColor\":\"#9CA3AF\",\"titleFontWeight\":\"normal\"},\"legend\":{\"orient\":\"top\",\"labelFontSize\":10,\"titleFontSize\":10,\"labelColor\":\"#1F2937\",\"symbolSize\":60},\"header\":{\"labelFontSize\":11,\"labelFontWeight\":\"bold\",\"labelColor\":\"#1F2937\",\"title\":null}}'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "locale": {
+              "expr": {
+                "Literal": {
+                  "Value": "'en-US'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Cost of equity, WACC and ROIC by company'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Cost of equity, WACC and ROIC by company'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "e38d5c4dc554599fac6e",
+        "type": "Categorical",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Companies"
+              }
+            },
+            "Property": "track"
+          }
+        },
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "c",
+              "Entity": "Companies",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "c"
+                          }
+                        },
+                        "Property": "track"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'corporate'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      }
+    ]
+  }
+}

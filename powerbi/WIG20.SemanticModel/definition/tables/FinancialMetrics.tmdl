@@ -1,0 +1,159 @@
+table FinancialMetrics
+	lineageTag: 5322811c-0d11-5282-b519-2a8cba1ed06b
+
+	column ticker
+		dataType: string
+		isHidden
+		lineageTag: edd962a3-2ad0-53f7-bacf-45fa8c46ed72
+		summarizeBy: none
+		sourceColumn: ticker
+
+	column fiscal_year
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 17a308c2-5fc6-5bee-98b2-31b6dc93ae17
+		summarizeBy: none
+		sourceColumn: fiscal_year
+
+	column subtrack
+		dataType: string
+		isHidden
+		lineageTag: 5d1e58a2-a1dc-5afa-974f-c80fe8b41428
+		summarizeBy: none
+		sourceColumn: subtrack
+
+	column roe
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 644b09b0-31d0-55a0-bb3a-61400c17adc1
+		summarizeBy: none
+		sourceColumn: roe
+
+	column roa
+		dataType: double
+		formatString: 0.0%
+		lineageTag: b3af64f4-a30b-5551-a706-e92c02e0d7ad
+		summarizeBy: none
+		sourceColumn: roa
+
+	column equity_to_assets
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 27fa4d0a-053d-5588-8dee-ba9b1193d60a
+		summarizeBy: none
+		sourceColumn: equity_to_assets
+
+	column nim
+		dataType: double
+		formatString: 0.00%
+		lineageTag: bee3a862-3707-5344-85a3-a4cac5f0629f
+		summarizeBy: none
+		sourceColumn: nim
+
+	column cost_income
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 4de4e7e5-c342-5807-8cfa-33be68a5b8bc
+		summarizeBy: none
+		sourceColumn: cost_income
+
+	column cost_of_risk
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 23c113e8-6261-55be-80f9-9c3b4b47343b
+		summarizeBy: none
+		sourceColumn: cost_of_risk
+
+	column loans_to_deposits
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 9ceee642-4ca0-52e3-9696-6c08c401edd0
+		summarizeBy: none
+		sourceColumn: loans_to_deposits
+
+	column net_debt
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 4a259747-b97f-502a-a3ac-7225122ef814
+		summarizeBy: none
+		sourceColumn: net_debt
+
+	column net_debt_to_accounting_ebitda
+		dataType: double
+		formatString: #,0.00\x
+		lineageTag: cd309088-6c77-5348-a3d1-a3df3e38bbaf
+		summarizeBy: none
+		sourceColumn: net_debt_to_accounting_ebitda
+
+	column avg_basis
+		dataType: string
+		lineageTag: 84fdc2c6-cd43-5cf2-a46e-1972b9fe1f6a
+		summarizeBy: none
+		sourceColumn: avg_basis
+
+	column cash_ebitda
+		dataType: double
+		formatString: #,0.0
+		lineageTag: af4001d5-77aa-5cfe-bab2-fa51327f4d54
+		summarizeBy: none
+		sourceColumn: cash_ebitda
+
+	column combined_ratio
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 9b432ae9-d9fc-5a88-ae85-d4afc86cd63a
+		summarizeBy: none
+		sourceColumn: combined_ratio
+
+	column combined_ratio_claims_basis
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 36222857-ef46-55e0-beba-ba3930cfa0af
+		summarizeBy: none
+		sourceColumn: combined_ratio_claims_basis
+
+	column cost_of_risk_reported
+		dataType: double
+		formatString: 0.00%
+		lineageTag: c0c02aeb-fffc-5b72-b3b4-11dbb74cb585
+		summarizeBy: none
+		sourceColumn: cost_of_risk_reported
+
+	column net_debt_to_cash_ebitda
+		dataType: double
+		formatString: #,0.00\x
+		lineageTag: cf92ccb1-8810-51ec-be41-0cfd6edb08c3
+		summarizeBy: none
+		sourceColumn: net_debt_to_cash_ebitda
+
+	column solvency2_ratio
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 79f50d47-075c-568b-886f-0303abf79f22
+		summarizeBy: none
+		sourceColumn: solvency2_ratio
+
+	column tier1_ratio
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 87531ced-412c-5cec-8920-97746fbc2c7e
+		summarizeBy: none
+		sourceColumn: tier1_ratio
+
+	column total_capital_ratio
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 2647c837-7590-58ba-ba01-a90cdfdd7ef9
+		summarizeBy: none
+		sourceColumn: total_capital_ratio
+
+	partition FinancialMetrics = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(ReadFile("financial_metrics.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"ticker", type text}, {"fiscal_year", Int64.Type}, {"subtrack", type text}, {"roe", type number}, {"roa", type number}, {"equity_to_assets", type number}, {"nim", type number}, {"cost_income", type number}, {"cost_of_risk", type number}, {"loans_to_deposits", type number}, {"net_debt", type number}, {"net_debt_to_accounting_ebitda", type number}, {"avg_basis", type text}, {"cash_ebitda", type number}, {"combined_ratio", type number}, {"combined_ratio_claims_basis", type number}, {"cost_of_risk_reported", type number}, {"net_debt_to_cash_ebitda", type number}, {"solvency2_ratio", type number}, {"tier1_ratio", type number}, {"total_capital_ratio", type number}})
+				in
+				    Typed
+

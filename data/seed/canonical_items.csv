@@ -1,0 +1,35 @@
+item,track,statement,period_type,concepts,description
+revenue,all,IS,duration,Revenue;RevenueFromContractsWithCustomers,Total revenue (sales)
+operating_profit,all,IS,duration,ProfitLossFromOperatingActivities,Operating profit (EBIT as reported)
+depreciation_amortisation,all,CF,duration,AdjustmentsForDepreciationAndAmortisationExpense;DepreciationAndAmortisationExpense;DepreciationExpense+AmortisationExpense;AdjustmentsForDepreciationAndAmortisationExpenseAndImpairmentLossReversalOfImpairmentLossRecognisedInProfitOrLoss,D&A (positive); from CF adjustments when available; impairment-inclusive line only as last resort
+finance_costs,all,IS,duration,FinanceCosts,Finance costs (positive)
+profit_before_tax,all,IS,duration,ProfitLossBeforeTax,Profit before tax
+income_tax,all,IS,duration,IncomeTaxExpenseContinuingOperations,Income tax expense (positive = expense)
+net_income,all,IS,duration,ProfitLoss,Net profit incl. non-controlling interests
+net_income_parent,all,IS,duration,ProfitLossAttributableToOwnersOfParent;ProfitLoss,Net profit attributable to owners of the parent
+total_assets,all,BS,instant,Assets,Total assets
+current_assets,corporate,BS,instant,CurrentAssets;CurrentAssetsOtherThanAssetsOrDisposalGroupsClassifiedAsHeldForSaleOrAsHeldForDistributionToOwners+NoncurrentAssetsOrDisposalGroupsClassifiedAsHeldForSaleOrAsHeldForDistributionToOwners;CurrentAssetsOtherThanAssetsOrDisposalGroupsClassifiedAsHeldForSaleOrAsHeldForDistributionToOwners,Current assets
+inventories,corporate,BS,instant,Inventories;CurrentInventoriesHeldForSale,Inventories
+trade_receivables,corporate,BS,instant,TradeAndOtherCurrentReceivables;CurrentTradeReceivables,Trade and other current receivables
+cash,all,BS,instant,CashAndCashEquivalents;Cash,Cash and cash equivalents
+total_equity,all,BS,instant,Equity,Total equity
+equity_parent,all,BS,instant,EquityAttributableToOwnersOfParent;Equity,Equity attributable to owners of the parent
+retained_earnings,corporate,BS,instant,RetainedEarnings,Retained earnings
+current_liabilities,corporate,BS,instant,CurrentLiabilities,Current liabilities
+total_liabilities,all,BS,instant,Liabilities;NoncurrentLiabilities+CurrentLiabilities,Total liabilities
+borrowings,all,BS,instant,Borrowings;LongtermBorrowings+CurrentBorrowingsAndCurrentPortionOfNoncurrentBorrowings;NoncurrentPortionOfNoncurrentBorrowings+CurrentBorrowingsAndCurrentPortionOfNoncurrentBorrowings;LongtermBorrowings+ShorttermBorrowings;NoncurrentPortionOfNoncurrentLoansReceived+CurrentLoansReceivedAndCurrentPortionOfNoncurrentLoansReceived;NoncurrentPortionOfNoncurrentSecuredBankLoansReceived+CurrentSecuredBankLoansReceivedAndCurrentPortionOfNoncurrentSecuredBankLoansReceived,Interest-bearing financial debt excluding lease liabilities (loans + bonds)
+lease_liabilities,corporate,BS,instant,LeaseLiabilities;NoncurrentLeaseLiabilities+CurrentLeaseLiabilities,Lease liabilities (IFRS 16; finance leases under IAS 17 before 2019)
+right_of_use_assets,corporate,BS,instant,RightofuseAssets;RightofuseAssetsThatDoNotMeetDefinitionOfInvestmentProperty,Right-of-use assets
+debt_incl_leases,corporate,BS,instant,,Loans + bonds + leases when the issuer shows them on one line (company-specific mapping)
+cfo,all,CF,duration,CashFlowsFromUsedInOperatingActivities,Net cash from operating activities
+capex,corporate,CF,duration,PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities+PurchaseOfIntangibleAssetsClassifiedAsInvestingActivities;PurchaseOfPropertyPlantAndEquipmentIntangibleAssetsOtherThanGoodwillInvestmentPropertyAndOtherNoncurrentAssets;PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities,Purchase of PP&E and intangibles (positive)
+lease_principal_paid,corporate,CF,duration,PaymentsOfLeaseLiabilitiesClassifiedAsFinancingActivities,Repayment of lease liabilities incl. interest if reported together (positive)
+interest_paid,corporate,CF,duration,InterestPaidClassifiedAsFinancingActivities;InterestPaidClassifiedAsOperatingActivities,Interest paid (positive)
+interest_income,financial,IS,duration,RevenueFromInterest;InterestRevenueCalculatedUsingEffectiveInterestMethod,Interest income (banks)
+interest_expense,financial,IS,duration,InterestExpense,Interest expense (banks; positive)
+fee_commission_net,financial,IS,duration,FeeAndCommissionIncomeExpense,Net fee and commission income
+total_income,financial,IS,duration,InterestRevenueExpense+FeeAndCommissionIncomeExpense,Core income of a bank = net interest + net fee and commission income (uniform across banks; trading and other lines are extension-tagged)
+operating_expenses,financial,IS,duration,,General administrative expenses + D&A of a bank (positive); company-specific mapping
+credit_impairment,financial,IS,duration,ImpairmentLossImpairmentGainAndReversalOfImpairmentLossDeterminedInAccordanceWithIFRS9,Net credit impairment charge (positive = cost)
+loans_customers,financial,BS,instant,LoansAndAdvancesToCustomers,Net loans and advances to customers
+deposits_customers,financial,BS,instant,DepositsFromCustomers,Amounts due to customers

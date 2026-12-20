@@ -1,0 +1,245 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.2.0/schema.json",
+  "name": "pg03Returns",
+  "displayName": "DuPont & ROIC",
+  "displayOption": "FitToWidth",
+  "width": 1280,
+  "height": 2858,
+  "visualInteractions": [
+    {
+      "source": "v005SlicerYear",
+      "target": "v009Factors",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v005SlicerYear",
+      "target": "v010TableDupont",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v005SlicerYear",
+      "target": "v011RoeTrend",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v005SlicerYear",
+      "target": "v013LineRoic",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v005SlicerYear",
+      "target": "v017HeatSpread",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v006SlicerCompany",
+      "target": "v014ScatterRoic",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v006SlicerCompany",
+      "target": "v015BarSpread",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v006SlicerCompany",
+      "target": "v016Dumbbell",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v006SlicerCompany",
+      "target": "v017HeatSpread",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v006SlicerCompany",
+      "target": "v018TableSpread",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v006SlicerCompany",
+      "target": "v019Beta",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v010TableDupont",
+      "target": "v001Hero",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v010TableDupont",
+      "target": "v002HeroText",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v010TableDupont",
+      "target": "v003Refreshed",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v010TableDupont",
+      "target": "v004SlicerVariant",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v010TableDupont",
+      "target": "v005SlicerYear",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v010TableDupont",
+      "target": "v006SlicerCompany",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v010TableDupont",
+      "target": "v007Section",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v010TableDupont",
+      "target": "v008Tree",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v010TableDupont",
+      "target": "v009Factors",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v010TableDupont",
+      "target": "v011RoeTrend",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v010TableDupont",
+      "target": "v012Section",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v010TableDupont",
+      "target": "v013LineRoic",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v010TableDupont",
+      "target": "v014ScatterRoic",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v010TableDupont",
+      "target": "v015BarSpread",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v010TableDupont",
+      "target": "v016Dumbbell",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v010TableDupont",
+      "target": "v017HeatSpread",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v010TableDupont",
+      "target": "v018TableSpread",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v010TableDupont",
+      "target": "v019Beta",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v018TableSpread",
+      "target": "v001Hero",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v018TableSpread",
+      "target": "v002HeroText",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v018TableSpread",
+      "target": "v003Refreshed",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v018TableSpread",
+      "target": "v004SlicerVariant",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v018TableSpread",
+      "target": "v005SlicerYear",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v018TableSpread",
+      "target": "v006SlicerCompany",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v018TableSpread",
+      "target": "v007Section",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v018TableSpread",
+      "target": "v008Tree",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v018TableSpread",
+      "target": "v009Factors",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v018TableSpread",
+      "target": "v010TableDupont",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v018TableSpread",
+      "target": "v011RoeTrend",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v018TableSpread",
+      "target": "v012Section",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v018TableSpread",
+      "target": "v013LineRoic",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v018TableSpread",
+      "target": "v014ScatterRoic",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v018TableSpread",
+      "target": "v015BarSpread",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v018TableSpread",
+      "target": "v016Dumbbell",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v018TableSpread",
+      "target": "v017HeatSpread",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v018TableSpread",
+      "target": "v019Beta",
+      "type": "NoFilter"
+    }
+  ]
+}

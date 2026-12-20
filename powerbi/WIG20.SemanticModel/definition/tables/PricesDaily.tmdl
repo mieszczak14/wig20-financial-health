@@ -1,0 +1,73 @@
+table PricesDaily
+	lineageTag: 1696f899-e34e-5776-bc28-c0ee7df97694
+
+	column date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-MM-dd
+		lineageTag: a28609e7-c51a-5de2-8842-eb7ba4965c8c
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column symbol
+		dataType: string
+		isHidden
+		lineageTag: be617b62-90ee-5eca-a5f3-0ee49ba6af0e
+		summarizeBy: none
+		sourceColumn: symbol
+
+	column open
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 202e1406-0cd9-54da-ab2c-4b2a037f98d8
+		summarizeBy: none
+		sourceColumn: open
+
+	column high
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 355ec9d9-0c81-50cc-8a25-a3e66a05b221
+		summarizeBy: none
+		sourceColumn: high
+
+	column low
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 7bd29b27-2443-5717-ad23-4ef8c84d7648
+		summarizeBy: none
+		sourceColumn: low
+
+	column close
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 80fa8c25-26b4-56ba-94ce-13644efcdb6c
+		summarizeBy: none
+		sourceColumn: close
+
+	column adj_close
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 0f0e1b2a-81a2-581f-8c45-ccaf321a0c3b
+		summarizeBy: none
+		sourceColumn: adj_close
+
+	column volume
+		dataType: int64
+		formatString: #,0
+		lineageTag: b4c86d8b-1576-55a9-88e5-54a38dbb4540
+		summarizeBy: none
+		sourceColumn: volume
+
+	partition PricesDaily = m
+		mode: import
+		source =
+				let
+				    // exchange data is not redistributed: the GitHub repo has no such file, so that source loads an empty table;
+				    // a local folder must have it (run wig20 refresh), and any read error there still fails the refresh
+				    Source = if Text.StartsWith(DataFolder, "http") then (try Table.Buffer(Parquet.Document(ReadFile("prices_daily.parquet"))) otherwise #table({"date", "symbol", "open", "high", "low", "close", "adj_close", "volume"}, {})) else Parquet.Document(ReadFile("prices_daily.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"date", type date}, {"symbol", type text}, {"open", type number}, {"high", type number}, {"low", type number}, {"close", type number}, {"adj_close", type number}, {"volume", Int64.Type}})
+				in
+				    Typed
+

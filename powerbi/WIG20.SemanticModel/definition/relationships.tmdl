@@ -1,0 +1,64 @@
+relationship 4c61d907-e0d0-50bf-b3c9-c8018db828f5
+	fromColumn: CorporateMetrics.ticker
+	toColumn: Companies.ticker
+
+relationship 9daa938e-ae26-56b6-a911-d4f6548b3e74
+	fromColumn: FinancialMetrics.ticker
+	toColumn: Companies.ticker
+
+relationship b95288af-dcc7-5eeb-a543-433043176239
+	fromColumn: WACC.ticker
+	toColumn: Companies.ticker
+
+relationship 64f7ad2e-95c3-5414-af06-216368e8c9ec
+	fromColumn: Fundamentals.ticker
+	toColumn: Companies.ticker
+
+relationship dc0a9654-a052-5b19-8da3-6afac04608cd
+	fromColumn: LTM.ticker
+	toColumn: Companies.ticker
+
+relationship 0675e21f-68b6-5651-9190-a2cb0f8b71b2
+	fromColumn: DataQuality.ticker
+	toColumn: Companies.ticker
+
+relationship ed55969b-5918-5a40-be96-c7492c3448c4
+	fromColumn: PricesDaily.symbol
+	toColumn: Companies.yahoo
+
+relationship f704d471-2c42-5699-b34a-58aa514d752c
+	fromColumn: MarketSummary.symbol
+	toColumn: Companies.yahoo
+
+relationship b09011cb-bb0a-5ae2-9a37-f7dc3f4668a4
+	fromColumn: IndexSnapshots.isin
+	toColumn: Companies.isin
+
+relationship 31497257-066f-5e5d-820d-958a5722e3e0
+	fromColumn: CorporateMetrics.fiscal_year
+	toColumn: Years.fiscal_year
+
+relationship 61d435cf-74c9-556a-be25-8e9cb7331cc9
+	fromColumn: FinancialMetrics.fiscal_year
+	toColumn: Years.fiscal_year
+
+relationship 85fca835-0b09-57a8-a9bf-b7ab846b7e04
+	fromColumn: WACC.fiscal_year
+	toColumn: Years.fiscal_year
+
+relationship bfb05a40-2d59-5cf1-82ca-d8231d0ed1e7
+	fromColumn: Fundamentals.fiscal_year
+	toColumn: Years.fiscal_year
+
+relationship 9cc7c666-2b92-548f-9732-303661025c74
+	fromColumn: DataQuality.fiscal_year
+	toColumn: Years.fiscal_year
+
+relationship 2aa4f371-6ae9-5f7c-8cf5-fbf72bf6e991
+	fromColumn: PricesDaily.date
+	toColumn: Date.Date
+
+relationship b6ed5aeb-7695-5b26-aa1e-c5d8fe280e33
+	fromColumn: FxDaily.date
+	toColumn: Date.Date
+

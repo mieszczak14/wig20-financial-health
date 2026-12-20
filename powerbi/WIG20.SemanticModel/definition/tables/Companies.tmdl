@@ -1,0 +1,93 @@
+table Companies
+	lineageTag: 5d9b0aec-c7af-5852-8d40-e614ea121b3a
+
+	column ticker
+		dataType: string
+		lineageTag: 258c1128-74fb-53ee-a6ef-00f9cc71f7e0
+		summarizeBy: none
+		sourceColumn: ticker
+
+	column name
+		dataType: string
+		lineageTag: ada1c847-2b34-5a1b-a0b2-8c394fd05a62
+		summarizeBy: none
+		sourceColumn: name
+
+	column isin
+		dataType: string
+		isHidden
+		lineageTag: 9887f1c9-f872-5b35-9a52-2986a3e5d5d4
+		summarizeBy: none
+		sourceColumn: isin
+
+	column lei
+		dataType: string
+		isHidden
+		lineageTag: 7b89546f-6536-5919-b469-d97598568c9c
+		summarizeBy: none
+		sourceColumn: lei
+
+	column yahoo
+		dataType: string
+		isHidden
+		lineageTag: 611790e4-6526-54f5-aaae-739114db22da
+		summarizeBy: none
+		sourceColumn: yahoo
+
+	column track
+		dataType: string
+		lineageTag: 9884a2b5-c9bb-5ea1-aa2d-347eeb3b769a
+		summarizeBy: none
+		sourceColumn: track
+
+	column subtrack
+		dataType: string
+		lineageTag: a3423241-980e-5b5d-9659-1fc309ddea2e
+		summarizeBy: none
+		sourceColumn: subtrack
+
+	column report_currency
+		dataType: string
+		lineageTag: 3363f5db-6a0f-5381-ae7c-5618fd90c954
+		summarizeBy: none
+		sourceColumn: report_currency
+
+	column fy_end_month
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 14c71d84-e0b2-5b5e-bd11-9144aa74e683
+		summarizeBy: none
+		sourceColumn: fy_end_month
+
+	column listed_since
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 9b27ae3d-fb73-5571-9f77-dcf069965851
+		summarizeBy: none
+		sourceColumn: listed_since
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ifrs16_from
+		dataType: int64
+		formatString: 0
+		lineageTag: 5a559bb9-aa92-5e97-8ef9-e8c5905e78a4
+		summarizeBy: none
+		sourceColumn: ifrs16_from
+
+	column note
+		dataType: string
+		lineageTag: a5623abd-4cff-583b-bb5d-1803e82016aa
+		summarizeBy: none
+		sourceColumn: note
+
+	partition Companies = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(ReadFile("companies.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"ticker", type text}, {"name", type text}, {"isin", type text}, {"lei", type text}, {"yahoo", type text}, {"track", type text}, {"subtrack", type text}, {"report_currency", type text}, {"fy_end_month", Int64.Type}, {"listed_since", type date}, {"ifrs16_from", Int64.Type}, {"note", type text}})
+				in
+				    Typed
+

@@ -1,0 +1,243 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 454.93684317449913,
+        "y": 396.8296639999997
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1865.4344399170136,
+            "y": 658.26395205933852
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "426cb7ee-9b75-5c4f-b0f0-ed4520dfbfd3",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1026.5657938317886,
+            "y": 612.034712277169
+          },
+          "nodeIndex": "Companies",
+          "nodeLineageTag": "5d9b0aec-c7af-5852-8d40-e614ea121b3a",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1631.4344399170136,
+            "y": 529.56506556826207
+          },
+          "nodeIndex": "CorporateMetrics",
+          "nodeLineageTag": "eb7d41c6-eacd-520e-a451-1220ea258cff",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1341.6230389644406,
+            "y": 868.02055978676231
+          },
+          "nodeIndex": "DataQuality",
+          "nodeLineageTag": "0da7ba12-256b-5cc6-b28d-543fd3249661",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 862.57277196204177
+          },
+          "nodeIndex": "Date",
+          "nodeLineageTag": "575e74f7-443d-5ddc-912b-35d32ddbf794",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 907.41404009224516,
+            "y": -50
+          },
+          "nodeIndex": "FinancialMetrics",
+          "nodeLineageTag": "5322811c-0d11-5282-b519-2a8cba1ed06b",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 740.5116478127004,
+            "y": 306.02576290656873
+          },
+          "nodeIndex": "Fundamentals",
+          "nodeLineageTag": "05a4fcdc-2c62-58f5-a1c0-772510e6c436",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 609.86235493934328,
+            "y": 657.71660355881409
+          },
+          "nodeIndex": "FxDaily",
+          "nodeLineageTag": "82ff5b23-4385-5207-bd78-db55a142d2a4",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 417.59326798501479,
+            "y": 864.48912323591821
+          },
+          "nodeIndex": "IndexSnapshots",
+          "nodeLineageTag": "5499e834-7896-5b69-845d-078e1f74865f",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1053.7847245730588,
+            "y": 1120.765045068822
+          },
+          "nodeIndex": "LTM",
+          "nodeLineageTag": "ae277eba-72c1-5fc3-879e-691bc6ff61d2",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2149.4344399170136,
+            "y": 720.26395205933852
+          },
+          "nodeIndex": "Macro",
+          "nodeLineageTag": "b2c73580-b475-5dfd-8dd0-7266db59aa61",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 765.1110656901792,
+            "y": 1318.527904118677
+          },
+          "nodeIndex": "MarketSummary",
+          "nodeLineageTag": "436a1445-e01e-5b86-a52d-5cd7210d528f",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2433.4344399170136,
+            "y": 684.26395205933852
+          },
+          "nodeIndex": "MetaRefresh",
+          "nodeLineageTag": "9dfccf43-2a8b-5a24-a9ba-9b16b7e8812f",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 189.21174163554747,
+            "y": 536.263245167386
+          },
+          "nodeIndex": "PricesDaily",
+          "nodeLineageTag": "1696f899-e34e-5776-bc28-c0ee7df97694",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2717.4344399170136,
+            "y": 732.26395205933852
+          },
+          "nodeIndex": "Variant",
+          "nodeLineageTag": "711665a2-b360-53e4-88d9-9e2368c4c3ac",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1564.4423415760093,
+            "y": 172.36957947396104
+          },
+          "nodeIndex": "WACC",
+          "nodeLineageTag": "312d898f-4853-513e-9816-738fbc656577",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1275.3958137229458,
+            "y": 359.34352113124373
+          },
+          "nodeIndex": "Years",
+          "nodeLineageTag": "5060cb1c-fc39-55f5-bde3-c4545728990e",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Wszystkie tabele",
+      "zoomValue": 56.447393005377791,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Wszystkie tabele",
+  "defaultDiagram": "Wszystkie tabele"
+}

@@ -1,0 +1,1040 @@
+table _Measures
+	lineageTag: 426cb7ee-9b75-5c4f-b0f0-ed4520dfbfd3
+
+	/// Internal key of the selected IFRS 16 variant ('reported' or 'lease_adjusted'); 'reported' when the Variant slicer has no or several selections.
+	measure 'Selected Variant Key' = SELECTEDVALUE(Variant[Variant Key], "reported")
+		isHidden
+		displayFolder: Meta
+		lineageTag: 98efb2c9-08c6-55a7-9d62-bf1f328927da
+
+	/// Display name of the IFRS 16 variant driving the corporate measures (Reported or Lease-adjusted).
+	measure 'Selected Variant' = SELECTEDVALUE(Variant[Variant], "Reported")
+		displayFolder: Meta
+		lineageTag: 82af563e-b7a7-5d38-9047-91919cf8b0cb
+
+	/// EBITDA in PLN m (operating profit plus D&A as tagged). Sums over the selected companies and years. Follows the Variant slicer; Reported when none or several are selected.
+	measure EBITDA =
+			VAR _v = [Selected Variant Key]
+			RETURN
+			CALCULATE(
+			    SUM(CorporateMetrics[ebitda]),
+			    CorporateMetrics[variant] = _v
+			)
+		formatString: #,0.0
+		displayFolder: Corporates
+		lineageTag: 3d3faf7f-56f4-5d4c-b49c-17de2467ed23
+
+	/// Net debt in PLN m at year end. Needs a single fiscal year in context. Follows the Variant slicer; Reported when none or several are selected.
+	measure 'Net Debt' =
+			VAR _v = [Selected Variant Key]
+			RETURN
+			IF(
+			    HASONEVALUE(Years[fiscal_year]),
+			    CALCULATE(SUM(CorporateMetrics[net_debt]), CorporateMetrics[variant] = _v)
+			)
+		formatString: #,0.0
+		displayFolder: Corporates
+		lineageTag: 218cfd27-1465-5047-a333-b1f5ab0f8f91
+
+	/// Free cash flow in PLN m. Sums over the selected companies and years. Follows the Variant slicer; Reported when none or several are selected.
+	measure FCF =
+			VAR _v = [Selected Variant Key]
+			RETURN
+			CALCULATE(
+			    SUM(CorporateMetrics[fcf]),
+			    CorporateMetrics[variant] = _v
+			)
+		formatString: #,0.0
+		displayFolder: Corporates
+		lineageTag: d4b18a09-5f66-54de-b7a1-ccc514808b12
+
+	/// EBITDA divided by revenue. Follows the Variant slicer; Reported when none or several are selected. Returns a value only for exactly one company-year; ratios are never re-aggregated.
+	measure 'EBITDA Margin' =
+			VAR _v = [Selected Variant Key]
+			RETURN
+			CALCULATE(
+			    IF(COUNTROWS(CorporateMetrics) = 1, SUM(CorporateMetrics[ebitda_margin])),
+			    CorporateMetrics[variant] = _v
+			)
+		formatString: 0.0%
+		displayFolder: Corporates
+		lineageTag: 0f3c0f60-d082-517b-ac20-a01252733daf
+
+	/// EBIT divided by revenue. Follows the Variant slicer; Reported when none or several are selected. Returns a value only for exactly one company-year; ratios are never re-aggregated.
+	measure 'EBIT Margin' =
+			VAR _v = [Selected Variant Key]
+			RETURN
+			CALCULATE(
+			    IF(COUNTROWS(CorporateMetrics) = 1, SUM(CorporateMetrics[ebit_margin])),
+			    CorporateMetrics[variant] = _v
+			)
+		formatString: 0.0%
+		displayFolder: Corporates
+		lineageTag: 7ab12d91-4822-5550-9288-2ecd68f7e44a
+
+	/// Return on sales: net income divided by revenue. Follows the Variant slicer; Reported when none or several are selected. Returns a value only for exactly one company-year; ratios are never re-aggregated.
+	measure ROS =
+			VAR _v = [Selected Variant Key]
+			RETURN
+			CALCULATE(
+			    IF(COUNTROWS(CorporateMetrics) = 1, SUM(CorporateMetrics[ros])),
+			    CorporateMetrics[variant] = _v
+			)
+		formatString: 0.0%
+		displayFolder: Corporates
+		lineageTag: 4a9aca1b-a7ff-5144-9d44-0ee70060cfce
+
+	/// Return on assets: net income divided by year-end total assets. Follows the Variant slicer; Reported when none or several are selected. Returns a value only for exactly one company-year; ratios are never re-aggregated.
+	measure ROA =
+			VAR _v = [Selected Variant Key]
+			RETURN
+			CALCULATE(
+			    IF(COUNTROWS(CorporateMetrics) = 1, SUM(CorporateMetrics[roa])),
+			    CorporateMetrics[variant] = _v
+			)
+		formatString: 0.0%
+		displayFolder: Corporates
+		lineageTag: 69a2cd5a-1fd1-5c74-a0dc-22a5ef72a1a7
+
+	/// Return on equity: net income to owners over equity to owners at year end. See ROE Flag for n/m cases. Follows the Variant slicer; Reported when none or several are selected. Returns a value only for exactly one company-year; ratios are never re-aggregated.
+	measure ROE =
+			VAR _v = [Selected Variant Key]
+			RETURN
+			CALCULATE(
+			    IF(COUNTROWS(CorporateMetrics) = 1, SUM(CorporateMetrics[roe])),
+			    CorporateMetrics[variant] = _v
+			)
+		formatString: 0.0%
+		displayFolder: Corporates
+		lineageTag: 4e1a56f4-9a22-58d6-9608-670f52ae5fa5
+
+	/// 'n/m' when equity is below 5% of assets or ROE is beyond 100%, otherwise 'ok'. Follows the Variant slicer; Reported when none or several are selected. Returns a value only for exactly one company-year; ratios are never re-aggregated.
+	measure 'ROE Flag' =
+			VAR _v = [Selected Variant Key]
+			RETURN
+			CALCULATE(
+			    IF(COUNTROWS(CorporateMetrics) = 1, SELECTEDVALUE(CorporateMetrics[roe_flag])),
+			    CorporateMetrics[variant] = _v
+			)
+		displayFolder: Corporates
+		lineageTag: 02390682-b55c-55aa-a1cb-d4d7635cfc63
+
+	/// Current assets divided by current liabilities. Follows the Variant slicer; Reported when none or several are selected. Returns a value only for exactly one company-year; ratios are never re-aggregated.
+	measure 'Current Ratio' =
+			VAR _v = [Selected Variant Key]
+			RETURN
+			CALCULATE(
+			    IF(COUNTROWS(CorporateMetrics) = 1, SUM(CorporateMetrics[current_ratio])),
+			    CorporateMetrics[variant] = _v
+			)
+		formatString: #,0.00\x
+		displayFolder: Corporates
+		lineageTag: aea8bb59-30cb-5d25-873c-8187d68c0aee
+
+	/// Current assets less inventories, divided by current liabilities. Follows the Variant slicer; Reported when none or several are selected. Returns a value only for exactly one company-year; ratios are never re-aggregated.
+	measure 'Quick Ratio' =
+			VAR _v = [Selected Variant Key]
+			RETURN
+			CALCULATE(
+			    IF(COUNTROWS(CorporateMetrics) = 1, SUM(CorporateMetrics[quick_ratio])),
+			    CorporateMetrics[variant] = _v
+			)
+		formatString: #,0.00\x
+		displayFolder: Corporates
+		lineageTag: 57817827-c628-51ec-a747-01c35bd404c2
+
+	/// Total liabilities divided by total assets. Follows the Variant slicer; Reported when none or several are selected. Returns a value only for exactly one company-year; ratios are never re-aggregated.
+	measure 'Debt Ratio' =
+			VAR _v = [Selected Variant Key]
+			RETURN
+			CALCULATE(
+			    IF(COUNTROWS(CorporateMetrics) = 1, SUM(CorporateMetrics[debt_ratio])),
+			    CorporateMetrics[variant] = _v
+			)
+		formatString: 0.0%
+		displayFolder: Corporates
+		lineageTag: 75f9ebc3-0d83-5001-ab94-41facb2a375b
+
+	/// Net debt divided by EBITDA; blank when EBITDA is not positive. Follows the Variant slicer; Reported when none or several are selected. Returns a value only for exactly one company-year; ratios are never re-aggregated.
+	measure 'Net Debt to EBITDA' =
+			VAR _v = [Selected Variant Key]
+			RETURN
+			CALCULATE(
+			    IF(COUNTROWS(CorporateMetrics) = 1, SUM(CorporateMetrics[net_debt_to_ebitda])),
+			    CorporateMetrics[variant] = _v
+			)
+		formatString: #,0.00\x
+		displayFolder: Corporates
+		lineageTag: 0fa07078-0cfc-51d0-8bcb-7438729326cc
+
+	/// Net debt divided by total equity. Follows the Variant slicer; Reported when none or several are selected. Returns a value only for exactly one company-year; ratios are never re-aggregated.
+	measure 'Net Debt to Equity' =
+			VAR _v = [Selected Variant Key]
+			RETURN
+			CALCULATE(
+			    IF(COUNTROWS(CorporateMetrics) = 1, SUM(CorporateMetrics[net_debt_to_equity])),
+			    CorporateMetrics[variant] = _v
+			)
+		formatString: #,0.00\x
+		displayFolder: Corporates
+		lineageTag: 2cbd5889-215b-5e78-b9e2-a9fd43fdec76
+
+	/// EBIT divided by finance costs. Follows the Variant slicer; Reported when none or several are selected. Returns a value only for exactly one company-year; ratios are never re-aggregated.
+	measure 'Interest Cover' =
+			VAR _v = [Selected Variant Key]
+			RETURN
+			CALCULATE(
+			    IF(COUNTROWS(CorporateMetrics) = 1, SUM(CorporateMetrics[interest_cover])),
+			    CorporateMetrics[variant] = _v
+			)
+		formatString: #,0.00\x
+		displayFolder: Corporates
+		lineageTag: cacd9998-3b74-56ac-acf7-b35783e69b56
+
+	/// FCF divided by EBITDA; blank when EBITDA is not positive. Follows the Variant slicer; Reported when none or several are selected. Returns a value only for exactly one company-year; ratios are never re-aggregated.
+	measure 'FCF Conversion' =
+			VAR _v = [Selected Variant Key]
+			RETURN
+			CALCULATE(
+			    IF(COUNTROWS(CorporateMetrics) = 1, SUM(CorporateMetrics[fcf_conversion])),
+			    CorporateMetrics[variant] = _v
+			)
+		formatString: 0.0%
+		displayFolder: Corporates
+		lineageTag: 74edb68b-6ca4-5de3-a2bc-4026c556f3da
+
+	/// Altman Z'' score (non-manufacturing form). Estimated on manufacturers, so read it as a signal, not a verdict. Follows the Variant slicer; Reported when none or several are selected. Returns a value only for exactly one company-year; ratios are never re-aggregated.
+	measure 'Altman Z2' =
+			VAR _v = [Selected Variant Key]
+			RETURN
+			CALCULATE(
+			    IF(COUNTROWS(CorporateMetrics) = 1, SUM(CorporateMetrics[altman_z2])),
+			    CorporateMetrics[variant] = _v
+			)
+		formatString: 0.00
+		displayFolder: Corporates
+		lineageTag: fc08a43f-513a-574f-af27-445a3851ca3d
+
+	/// Altman Z'' zone: safe (above 2.6), grey (1.1 to 2.6), distress (below 1.1) or n/a. Follows the Variant slicer; Reported when none or several are selected. Returns a value only for exactly one company-year; ratios are never re-aggregated.
+	measure 'Altman Zone' =
+			VAR _v = [Selected Variant Key]
+			RETURN
+			CALCULATE(
+			    IF(COUNTROWS(CorporateMetrics) = 1, SWITCH(SELECTEDVALUE(CorporateMetrics[altman_zone]), "safe", "Safe", "grey", "Grey", "distress", "Distress", "n/a")),
+			    CorporateMetrics[variant] = _v
+			)
+		displayFolder: Corporates
+		lineageTag: edf92b07-07ca-52d9-92a4-9a4a2e58fc31
+
+	/// Factor 1: net income divided by profit before tax. Follows the Variant slicer; Reported when none or several are selected. Returns a value only for exactly one company-year; ratios are never re-aggregated.
+	measure 'DuPont Tax Burden' =
+			VAR _v = [Selected Variant Key]
+			RETURN
+			CALCULATE(
+			    IF(COUNTROWS(CorporateMetrics) = 1, SUM(CorporateMetrics[dupont_tax_burden])),
+			    CorporateMetrics[variant] = _v
+			)
+		formatString: 0.0%
+		displayFolder: DuPont
+		lineageTag: 3c7c9a4c-ce77-5b58-8e1f-cc9600ad3e39
+
+	/// Factor 2: profit before tax divided by EBIT. Follows the Variant slicer; Reported when none or several are selected. Returns a value only for exactly one company-year; ratios are never re-aggregated.
+	measure 'DuPont Interest Burden' =
+			VAR _v = [Selected Variant Key]
+			RETURN
+			CALCULATE(
+			    IF(COUNTROWS(CorporateMetrics) = 1, SUM(CorporateMetrics[dupont_interest_burden])),
+			    CorporateMetrics[variant] = _v
+			)
+		formatString: 0.0%
+		displayFolder: DuPont
+		lineageTag: 45bfc68b-fcf6-5b18-936e-dc7162a1427b
+
+	/// Factor 3: EBIT divided by revenue. Follows the Variant slicer; Reported when none or several are selected. Returns a value only for exactly one company-year; ratios are never re-aggregated.
+	measure 'DuPont EBIT Margin' =
+			VAR _v = [Selected Variant Key]
+			RETURN
+			CALCULATE(
+			    IF(COUNTROWS(CorporateMetrics) = 1, SUM(CorporateMetrics[dupont_ebit_margin])),
+			    CorporateMetrics[variant] = _v
+			)
+		formatString: 0.0%
+		displayFolder: DuPont
+		lineageTag: 40aabb81-c4eb-55dc-ab5b-79ea5b0be996
+
+	/// Factor 4: revenue divided by year-end total assets. Follows the Variant slicer; Reported when none or several are selected. Returns a value only for exactly one company-year; ratios are never re-aggregated.
+	measure 'DuPont Asset Turnover' =
+			VAR _v = [Selected Variant Key]
+			RETURN
+			CALCULATE(
+			    IF(COUNTROWS(CorporateMetrics) = 1, SUM(CorporateMetrics[dupont_asset_turnover])),
+			    CorporateMetrics[variant] = _v
+			)
+		formatString: #,0.00\x
+		displayFolder: DuPont
+		lineageTag: e6643e5b-32c1-57d8-83c9-6078d90adc43
+
+	/// Factor 5: total assets divided by total equity. Follows the Variant slicer; Reported when none or several are selected. Returns a value only for exactly one company-year; ratios are never re-aggregated.
+	measure 'DuPont Equity Multiplier' =
+			VAR _v = [Selected Variant Key]
+			RETURN
+			CALCULATE(
+			    IF(COUNTROWS(CorporateMetrics) = 1, SUM(CorporateMetrics[dupont_equity_multiplier])),
+			    CorporateMetrics[variant] = _v
+			)
+		formatString: #,0.00\x
+		displayFolder: DuPont
+		lineageTag: c900d397-80b6-5bbc-ab01-34f92e7942f3
+
+	/// Product of the five factors: total net income over total equity (differs from ROE, which uses the owners' share). Follows the Variant slicer; Reported when none or several are selected. Returns a value only for exactly one company-year; ratios are never re-aggregated.
+	measure 'DuPont ROE' =
+			VAR _v = [Selected Variant Key]
+			RETURN
+			CALCULATE(
+			    IF(COUNTROWS(CorporateMetrics) = 1, SUM(CorporateMetrics[dupont_roe])),
+			    CorporateMetrics[variant] = _v
+			)
+		formatString: 0.0%
+		displayFolder: DuPont
+		lineageTag: 88d7075f-adb8-5781-bfb4-241b202c87b7
+
+	/// Invested capital in PLN m: total equity plus net debt at year end. Needs a single fiscal year in context. Follows the Variant slicer; Reported when none or several are selected.
+	measure 'Invested Capital' =
+			VAR _v = [Selected Variant Key]
+			RETURN
+			IF(
+			    HASONEVALUE(Years[fiscal_year]),
+			    CALCULATE(SUM(CorporateMetrics[invested_capital]), CorporateMetrics[variant] = _v)
+			)
+		formatString: #,0.0
+		displayFolder: Returns vs WACC
+		lineageTag: 76fe54ad-cf7b-5e74-9e93-e28fc0006e30
+
+	/// Return on invested capital: EBIT after statutory tax over invested capital. Follows the Variant slicer; Reported when none or several are selected. Returns a value only for exactly one company-year; ratios are never re-aggregated.
+	measure ROIC =
+			VAR _v = [Selected Variant Key]
+			RETURN
+			CALCULATE(
+			    IF(COUNTROWS(CorporateMetrics) = 1, SUM(CorporateMetrics[roic])),
+			    CorporateMetrics[variant] = _v
+			)
+		formatString: 0.0%
+		displayFolder: Returns vs WACC
+		lineageTag: 59492b45-069e-564d-8f54-950e0feef35a
+
+	/// CAPM weighted average cost of capital with book-value weights. Follows the Variant slicer; Reported when none or several are selected. Returns a value only for exactly one company-year; ratios are never re-aggregated.
+	measure WACC =
+			VAR _v = [Selected Variant Key]
+			RETURN
+			CALCULATE(
+			    IF(COUNTROWS(WACC) = 1, SUM(WACC[wacc])),
+			    WACC[variant] = _v
+			)
+		formatString: 0.0%
+		displayFolder: Returns vs WACC
+		lineageTag: 23bb7ce8-c559-5467-a914-942386609b0e
+
+	/// Economic spread: ROIC less WACC; positive means value creation. Follows the Variant slicer; Reported when none or several are selected. Returns a value only for exactly one company-year; ratios are never re-aggregated.
+	measure 'ROIC minus WACC' =
+			VAR _v = [Selected Variant Key]
+			RETURN
+			CALCULATE(
+			    IF(COUNTROWS(CorporateMetrics) = 1, SUM(CorporateMetrics[roic_minus_wacc])),
+			    CorporateMetrics[variant] = _v
+			)
+		formatString: 0.0%
+		displayFolder: Returns vs WACC
+		lineageTag: c3ed34dd-794e-5bb3-bf7e-39d118c9a3b9
+
+	/// Small diverging bar (SVG image) of ROIC minus WACC around a centre line: indigo when positive, orange when negative, clamped to +/-20 pp. Blank when the spread is blank. Use in a table or matrix with the image size set. Follows the Variant slicer.
+	measure 'ROIC Spread Bar SVG' =
+			VAR _s = [ROIC minus WACC]
+			VAR _pp = MAX(-20, MIN(20, _s * 100))
+			VAR _len = ROUND(ABS(_pp) / 20 * 50, 0)
+			VAR _x = IF(_pp >= 0, 50, 50 - _len)
+			VAR _fill = IF(_pp >= 0, "%234F46E5", "%23EB6834")
+			RETURN
+			IF(
+			    NOT ISBLANK(_s),
+			    "data:image/svg+xml;utf8," &
+			        "<svg xmlns='http://www.w3.org/2000/svg' width='100' height='18' viewBox='0 0 100 18'>" &
+			        "<rect x='" & _x & "' y='4' width='" & _len & "' height='10' rx='2' fill='" & _fill & "'/>" &
+			        "<line x1='50' y1='1' x2='50' y2='17' stroke='%239CA3AF'/></svg>"
+			)
+		dataCategory: ImageUrl
+		displayFolder: Returns vs WACC
+		lineageTag: be53726c-9e37-5780-a71d-3be9efd453af
+
+	/// Current 5-year beta against the Beta ETF WIG20TR, applied to every year. Follows the Variant slicer; Reported when none or several are selected. Returns a value only for exactly one company-year; ratios are never re-aggregated.
+	measure Beta =
+			VAR _v = [Selected Variant Key]
+			RETURN
+			CALCULATE(
+			    IF(COUNTROWS(WACC) = 1, SUM(WACC[beta])),
+			    WACC[variant] = _v
+			)
+		formatString: 0.00
+		displayFolder: Returns vs WACC
+		lineageTag: fae4efd0-5d84-577b-9285-fed475ba25d7
+
+	/// CAPM cost of equity: risk-free rate plus beta times equity risk premium. Follows the Variant slicer; Reported when none or several are selected. Returns a value only for exactly one company-year; ratios are never re-aggregated.
+	measure 'Cost of Equity' =
+			VAR _v = [Selected Variant Key]
+			RETURN
+			CALCULATE(
+			    IF(COUNTROWS(WACC) = 1, SUM(WACC[cost_of_equity])),
+			    WACC[variant] = _v
+			)
+		formatString: 0.0%
+		displayFolder: Returns vs WACC
+		lineageTag: 643e6694-d7d4-53e2-bfe9-1feb003b1b5c
+
+	/// Year-on-year change of ROE in percentage points for one company and one fiscal year.
+	measure 'ROE YoY Change' =
+			VAR _y = SELECTEDVALUE(Years[fiscal_year])
+			VAR _cur = [ROE]
+			VAR _prev = CALCULATE([ROE], Years[fiscal_year] = _y - 1)
+			RETURN
+			IF(NOT ISBLANK(_y) && NOT ISBLANK(_cur) && NOT ISBLANK(_prev), (_cur - _prev) * 100)
+		formatString: +0.0\ \p\p;-0.0\ \p\p;0.0\ \p\p
+		displayFolder: Corporates
+		lineageTag: bac97726-ad4c-5510-ba0e-a5b0ca05e3a9
+
+	/// Year-on-year change of EBITDA margin in percentage points for one company and one fiscal year.
+	measure 'EBITDA Margin YoY Change' =
+			VAR _y = SELECTEDVALUE(Years[fiscal_year])
+			VAR _cur = [EBITDA Margin]
+			VAR _prev = CALCULATE([EBITDA Margin], Years[fiscal_year] = _y - 1)
+			RETURN
+			IF(NOT ISBLANK(_y) && NOT ISBLANK(_cur) && NOT ISBLANK(_prev), (_cur - _prev) * 100)
+		formatString: +0.0\ \p\p;-0.0\ \p\p;0.0\ \p\p
+		displayFolder: Corporates
+		lineageTag: 4181d8f4-6d43-56b0-a3e0-ebccbc5952bb
+
+	/// Peer benchmark for EBITDA Margin. Median over all WIG20 corporate-track companies for the selected fiscal year (blank when several years are in context); ignores company filters. Follows the Variant slicer; Reported when none or several are selected.
+	measure 'EBITDA Margin WIG20 Median' =
+			CALCULATE(
+			    MEDIANX(
+			        FILTER(ADDCOLUMNS(FILTER(ALL(Companies), Companies[track] = "corporate"), "@v", [EBITDA Margin]), NOT ISBLANK([@v])),
+			        [@v]
+			    ),
+			    REMOVEFILTERS(Companies)
+			)
+		formatString: 0.0%
+		displayFolder: Corporates\WIG20 Median
+		lineageTag: 787a3c5a-42fd-5f50-84e5-894773e398e3
+
+	/// Peer benchmark for EBIT Margin. Median over all WIG20 corporate-track companies for the selected fiscal year (blank when several years are in context); ignores company filters. Follows the Variant slicer; Reported when none or several are selected.
+	measure 'EBIT Margin WIG20 Median' =
+			CALCULATE(
+			    MEDIANX(
+			        FILTER(ADDCOLUMNS(FILTER(ALL(Companies), Companies[track] = "corporate"), "@v", [EBIT Margin]), NOT ISBLANK([@v])),
+			        [@v]
+			    ),
+			    REMOVEFILTERS(Companies)
+			)
+		formatString: 0.0%
+		displayFolder: Corporates\WIG20 Median
+		lineageTag: 14adb7d0-9607-536e-a0dd-c15a7e03c55c
+
+	/// Peer benchmark for ROS. Median over all WIG20 corporate-track companies for the selected fiscal year (blank when several years are in context); ignores company filters. Follows the Variant slicer; Reported when none or several are selected.
+	measure 'ROS WIG20 Median' =
+			CALCULATE(
+			    MEDIANX(
+			        FILTER(ADDCOLUMNS(FILTER(ALL(Companies), Companies[track] = "corporate"), "@v", [ROS]), NOT ISBLANK([@v])),
+			        [@v]
+			    ),
+			    REMOVEFILTERS(Companies)
+			)
+		formatString: 0.0%
+		displayFolder: Corporates\WIG20 Median
+		lineageTag: c0bae8ef-52e0-5f9b-bfa1-708148f7dc71
+
+	/// Peer benchmark for ROA. Median over all WIG20 corporate-track companies for the selected fiscal year (blank when several years are in context); ignores company filters. Follows the Variant slicer; Reported when none or several are selected.
+	measure 'ROA WIG20 Median' =
+			CALCULATE(
+			    MEDIANX(
+			        FILTER(ADDCOLUMNS(FILTER(ALL(Companies), Companies[track] = "corporate"), "@v", [ROA]), NOT ISBLANK([@v])),
+			        [@v]
+			    ),
+			    REMOVEFILTERS(Companies)
+			)
+		formatString: 0.0%
+		displayFolder: Corporates\WIG20 Median
+		lineageTag: 5b19a8f7-784e-56be-93ab-f103f296b4aa
+
+	/// Peer benchmark for ROE. Median over all WIG20 corporate-track companies for the selected fiscal year (blank when several years are in context); ignores company filters. Follows the Variant slicer; Reported when none or several are selected. Rows flagged n/m are left out.
+	measure 'ROE WIG20 Median' =
+			CALCULATE(
+			    MEDIANX(
+			        FILTER(ADDCOLUMNS(FILTER(ALL(Companies), Companies[track] = "corporate"), "@v", IF([ROE Flag] = "n/m", BLANK(), [ROE])), NOT ISBLANK([@v])),
+			        [@v]
+			    ),
+			    REMOVEFILTERS(Companies)
+			)
+		formatString: 0.0%
+		displayFolder: Corporates\WIG20 Median
+		lineageTag: 6b4c6979-313e-5e84-b272-0d457ed2bb66
+
+	/// Peer benchmark for Current Ratio. Median over all WIG20 corporate-track companies for the selected fiscal year (blank when several years are in context); ignores company filters. Follows the Variant slicer; Reported when none or several are selected.
+	measure 'Current Ratio WIG20 Median' =
+			CALCULATE(
+			    MEDIANX(
+			        FILTER(ADDCOLUMNS(FILTER(ALL(Companies), Companies[track] = "corporate"), "@v", [Current Ratio]), NOT ISBLANK([@v])),
+			        [@v]
+			    ),
+			    REMOVEFILTERS(Companies)
+			)
+		formatString: #,0.00\x
+		displayFolder: Corporates\WIG20 Median
+		lineageTag: 1449a70b-d650-5889-956c-9967606f5406
+
+	/// Peer benchmark for Quick Ratio. Median over all WIG20 corporate-track companies for the selected fiscal year (blank when several years are in context); ignores company filters. Follows the Variant slicer; Reported when none or several are selected.
+	measure 'Quick Ratio WIG20 Median' =
+			CALCULATE(
+			    MEDIANX(
+			        FILTER(ADDCOLUMNS(FILTER(ALL(Companies), Companies[track] = "corporate"), "@v", [Quick Ratio]), NOT ISBLANK([@v])),
+			        [@v]
+			    ),
+			    REMOVEFILTERS(Companies)
+			)
+		formatString: #,0.00\x
+		displayFolder: Corporates\WIG20 Median
+		lineageTag: dd7912d0-a5ed-50d7-a879-e28af24b490a
+
+	/// Peer benchmark for Debt Ratio. Median over all WIG20 corporate-track companies for the selected fiscal year (blank when several years are in context); ignores company filters. Follows the Variant slicer; Reported when none or several are selected.
+	measure 'Debt Ratio WIG20 Median' =
+			CALCULATE(
+			    MEDIANX(
+			        FILTER(ADDCOLUMNS(FILTER(ALL(Companies), Companies[track] = "corporate"), "@v", [Debt Ratio]), NOT ISBLANK([@v])),
+			        [@v]
+			    ),
+			    REMOVEFILTERS(Companies)
+			)
+		formatString: 0.0%
+		displayFolder: Corporates\WIG20 Median
+		lineageTag: b2aff9ea-3963-5a6e-a1e6-65b54a902228
+
+	/// Peer benchmark for Net Debt to EBITDA. Median over all WIG20 corporate-track companies for the selected fiscal year (blank when several years are in context); ignores company filters. Follows the Variant slicer; Reported when none or several are selected.
+	measure 'Net Debt to EBITDA WIG20 Median' =
+			CALCULATE(
+			    MEDIANX(
+			        FILTER(ADDCOLUMNS(FILTER(ALL(Companies), Companies[track] = "corporate"), "@v", [Net Debt to EBITDA]), NOT ISBLANK([@v])),
+			        [@v]
+			    ),
+			    REMOVEFILTERS(Companies)
+			)
+		formatString: #,0.00\x
+		displayFolder: Corporates\WIG20 Median
+		lineageTag: 7635336b-5a36-583d-a459-0d8f557af04b
+
+	/// Peer benchmark for Net Debt to Equity. Median over all WIG20 corporate-track companies for the selected fiscal year (blank when several years are in context); ignores company filters. Follows the Variant slicer; Reported when none or several are selected.
+	measure 'Net Debt to Equity WIG20 Median' =
+			CALCULATE(
+			    MEDIANX(
+			        FILTER(ADDCOLUMNS(FILTER(ALL(Companies), Companies[track] = "corporate"), "@v", [Net Debt to Equity]), NOT ISBLANK([@v])),
+			        [@v]
+			    ),
+			    REMOVEFILTERS(Companies)
+			)
+		formatString: #,0.00\x
+		displayFolder: Corporates\WIG20 Median
+		lineageTag: f8cd74f2-7409-5e71-b5ae-bfa3bbad7fae
+
+	/// Peer benchmark for Interest Cover. Median over all WIG20 corporate-track companies for the selected fiscal year (blank when several years are in context); ignores company filters. Follows the Variant slicer; Reported when none or several are selected.
+	measure 'Interest Cover WIG20 Median' =
+			CALCULATE(
+			    MEDIANX(
+			        FILTER(ADDCOLUMNS(FILTER(ALL(Companies), Companies[track] = "corporate"), "@v", [Interest Cover]), NOT ISBLANK([@v])),
+			        [@v]
+			    ),
+			    REMOVEFILTERS(Companies)
+			)
+		formatString: #,0.00\x
+		displayFolder: Corporates\WIG20 Median
+		lineageTag: b98c5a35-a876-59b5-a3c0-17a5cc20c03d
+
+	/// Peer benchmark for FCF Conversion. Median over all WIG20 corporate-track companies for the selected fiscal year (blank when several years are in context); ignores company filters. Follows the Variant slicer; Reported when none or several are selected.
+	measure 'FCF Conversion WIG20 Median' =
+			CALCULATE(
+			    MEDIANX(
+			        FILTER(ADDCOLUMNS(FILTER(ALL(Companies), Companies[track] = "corporate"), "@v", [FCF Conversion]), NOT ISBLANK([@v])),
+			        [@v]
+			    ),
+			    REMOVEFILTERS(Companies)
+			)
+		formatString: 0.0%
+		displayFolder: Corporates\WIG20 Median
+		lineageTag: e8978606-9f82-5721-bd86-9f1f7596d402
+
+	/// Peer benchmark for ROIC. Median over all WIG20 corporate-track companies for the selected fiscal year (blank when several years are in context); ignores company filters. Follows the Variant slicer; Reported when none or several are selected.
+	measure 'ROIC WIG20 Median' =
+			CALCULATE(
+			    MEDIANX(
+			        FILTER(ADDCOLUMNS(FILTER(ALL(Companies), Companies[track] = "corporate"), "@v", [ROIC]), NOT ISBLANK([@v])),
+			        [@v]
+			    ),
+			    REMOVEFILTERS(Companies)
+			)
+		formatString: 0.0%
+		displayFolder: Returns vs WACC\WIG20 Median
+		lineageTag: 3763e9ab-4418-5a2e-8389-d5234eaa8a13
+
+	/// Peer benchmark for WACC. Median over all WIG20 corporate-track companies for the selected fiscal year (blank when several years are in context); ignores company filters. Follows the Variant slicer; Reported when none or several are selected.
+	measure 'WACC WIG20 Median' =
+			CALCULATE(
+			    MEDIANX(
+			        FILTER(ADDCOLUMNS(FILTER(ALL(Companies), Companies[track] = "corporate"), "@v", [WACC]), NOT ISBLANK([@v])),
+			        [@v]
+			    ),
+			    REMOVEFILTERS(Companies)
+			)
+		formatString: 0.0%
+		displayFolder: Returns vs WACC\WIG20 Median
+		lineageTag: 16884970-0aa7-5f66-8e07-d244aa5676d4
+
+	/// Peer benchmark for ROIC minus WACC. Median over all WIG20 corporate-track companies for the selected fiscal year (blank when several years are in context); ignores company filters. Follows the Variant slicer; Reported when none or several are selected.
+	measure 'ROIC minus WACC WIG20 Median' =
+			CALCULATE(
+			    MEDIANX(
+			        FILTER(ADDCOLUMNS(FILTER(ALL(Companies), Companies[track] = "corporate"), "@v", [ROIC minus WACC]), NOT ISBLANK([@v])),
+			        [@v]
+			    ),
+			    REMOVEFILTERS(Companies)
+			)
+		formatString: 0.0%
+		displayFolder: Returns vs WACC\WIG20 Median
+		lineageTag: a6df7538-66e4-5f24-bf19-dd7e709ded4d
+
+	/// Revenue in PLN m as reported (EUR translated at NBP rates); sums over the selected companies and years. Banks and insurers have no revenue line.
+	measure Revenue = CALCULATE(SUM(Fundamentals[value_pln_m]), Fundamentals[item] = "revenue")
+		formatString: #,0.0
+		displayFolder: Fundamentals
+		lineageTag: 5b3d7d22-c63e-5880-9059-6c50e7ce922f
+
+	/// Net income attributable to owners in PLN m; sums over the selected companies and years.
+	measure 'Net Income' = CALCULATE(SUM(Fundamentals[value_pln_m]), Fundamentals[item] = "net_income_parent")
+		formatString: #,0.0
+		displayFolder: Fundamentals
+		lineageTag: c4441b5a-8d63-59d2-bbc2-2db472136153
+
+	/// Total assets in PLN m at year end. Needs a single fiscal year in context.
+	measure 'Total Assets' = IF(HASONEVALUE(Years[fiscal_year]), CALCULATE(SUM(Fundamentals[value_pln_m]), Fundamentals[item] = "total_assets"))
+		formatString: #,0.0
+		displayFolder: Fundamentals
+		lineageTag: acfa6855-daf4-5d7d-aa48-b24f757ae3ed
+
+	/// Total equity in PLN m at year end. Needs a single fiscal year in context.
+	measure 'Total Equity' = IF(HASONEVALUE(Years[fiscal_year]), CALCULATE(SUM(Fundamentals[value_pln_m]), Fundamentals[item] = "total_equity"))
+		formatString: #,0.0
+		displayFolder: Fundamentals
+		lineageTag: b41b0ad1-c4e2-53d1-b7c6-45575df1f2c6
+
+	/// Return on equity: net income to owners over equity to owners at year end. Returns a value only for exactly one company-year; ratios are never re-aggregated.
+	measure 'Financials ROE' = IF(COUNTROWS(FinancialMetrics) = 1, SUM(FinancialMetrics[roe]))
+		formatString: 0.0%
+		displayFolder: Financials
+		lineageTag: 0ac9cba1-c68a-548d-bef2-ad4e17e25695
+
+	/// Return on assets: net income over year-end total assets. Returns a value only for exactly one company-year; ratios are never re-aggregated.
+	measure 'Financials ROA' = IF(COUNTROWS(FinancialMetrics) = 1, SUM(FinancialMetrics[roa]))
+		formatString: 0.0%
+		displayFolder: Financials
+		lineageTag: 832fcf0c-6e7e-55fa-863f-32ad39af749c
+
+	/// Total equity divided by total assets. Returns a value only for exactly one company-year; ratios are never re-aggregated.
+	measure 'Equity to Assets' = IF(COUNTROWS(FinancialMetrics) = 1, SUM(FinancialMetrics[equity_to_assets]))
+		formatString: 0.0%
+		displayFolder: Financials
+		lineageTag: b1af10fa-c0eb-5f57-b425-7a8451a8c80b
+
+	/// Net interest margin: (interest income minus interest expense) over average total assets. Banks only. Returns a value only for exactly one company-year; ratios are never re-aggregated.
+	measure NIM = IF(COUNTROWS(FinancialMetrics) = 1, SUM(FinancialMetrics[nim]))
+		formatString: 0.00%
+		displayFolder: Financials
+		lineageTag: c1d05c28-3ae6-5e68-a5ff-05355b4df073
+
+	/// Operating expenses divided by total income. Banks only. Returns a value only for exactly one company-year; ratios are never re-aggregated.
+	measure 'Cost to Income' = IF(COUNTROWS(FinancialMetrics) = 1, SUM(FinancialMetrics[cost_income]))
+		formatString: 0.0%
+		displayFolder: Financials
+		lineageTag: 324c24ba-926f-5736-ad33-1f3a0e41a4ec
+
+	/// Credit impairment charge over average customer loans. Banks only. Returns a value only for exactly one company-year; ratios are never re-aggregated.
+	measure 'Cost of Risk' = IF(COUNTROWS(FinancialMetrics) = 1, SUM(FinancialMetrics[cost_of_risk]))
+		formatString: 0.00%
+		displayFolder: Financials
+		lineageTag: 3910798a-86ed-5c82-bc31-837d94eaaf56
+
+	/// Customer loans divided by customer deposits. Banks only. Returns a value only for exactly one company-year; ratios are never re-aggregated.
+	measure 'Loans to Deposits' = IF(COUNTROWS(FinancialMetrics) = 1, SUM(FinancialMetrics[loans_to_deposits]))
+		formatString: 0.0%
+		displayFolder: Financials
+		lineageTag: 7bbc0cd8-0a86-544f-9692-055ff2620616
+
+	/// Tier 1 capital ratio as published by the bank (regulatory seed). Returns a value only for exactly one company-year; ratios are never re-aggregated.
+	measure 'Tier 1 Ratio' = IF(COUNTROWS(FinancialMetrics) = 1, SUM(FinancialMetrics[tier1_ratio]))
+		formatString: 0.0%
+		displayFolder: Financials
+		lineageTag: 45f6d360-f9f2-5596-be06-a1611b70a414
+
+	/// Total capital ratio as published by the bank (regulatory seed). Returns a value only for exactly one company-year; ratios are never re-aggregated.
+	measure 'Total Capital Ratio' = IF(COUNTROWS(FinancialMetrics) = 1, SUM(FinancialMetrics[total_capital_ratio]))
+		formatString: 0.0%
+		displayFolder: Financials
+		lineageTag: 89515075-41c7-5564-a8fb-48784f1e374a
+
+	/// Solvency II coverage ratio as published by the insurer (regulatory seed). Returns a value only for exactly one company-year; ratios are never re-aggregated.
+	measure 'Solvency II Ratio' = IF(COUNTROWS(FinancialMetrics) = 1, SUM(FinancialMetrics[solvency2_ratio]))
+		formatString: 0.0%
+		displayFolder: Financials
+		lineageTag: c79ca988-992b-5db7-b87e-e7e08e78fb60
+
+	/// Insurer combined ratio as published (regulatory seed). Returns a value only for exactly one company-year; ratios are never re-aggregated.
+	measure 'Combined Ratio' = IF(COUNTROWS(FinancialMetrics) = 1, SUM(FinancialMetrics[combined_ratio]))
+		formatString: 0.0%
+		displayFolder: Financials
+		lineageTag: d56f912e-2b20-5078-919b-bde001f9f842
+
+	/// Cash EBITDA in PLN m as published by the debt collector (regulatory seed). Needs a single company in context; blank for a total across companies.
+	measure 'Cash EBITDA' = IF(HASONEVALUE(FinancialMetrics[ticker]), SUM(FinancialMetrics[cash_ebitda]))
+		formatString: #,0.0
+		displayFolder: Financials
+		lineageTag: 1820e998-feb4-52c4-acdd-41822eaeaffb
+
+	/// Net debt over cash EBITDA, the debt collector sector KPI (regulatory seed). Returns a value only for exactly one company-year; ratios are never re-aggregated.
+	measure 'Net Debt to Cash EBITDA' = IF(COUNTROWS(FinancialMetrics) = 1, SUM(FinancialMetrics[net_debt_to_cash_ebitda]))
+		formatString: #,0.00\x
+		displayFolder: Financials
+		lineageTag: 10281aed-554a-560d-ad6f-753fb837d196
+
+	/// Year-on-year change of financial-track ROE in percentage points for one company and one fiscal year.
+	measure 'Financials ROE YoY Change' =
+			VAR _y = SELECTEDVALUE(Years[fiscal_year])
+			VAR _cur = [Financials ROE]
+			VAR _prev = CALCULATE([Financials ROE], Years[fiscal_year] = _y - 1)
+			RETURN
+			IF(NOT ISBLANK(_y) && NOT ISBLANK(_cur) && NOT ISBLANK(_prev), (_cur - _prev) * 100)
+		formatString: +0.0\ \p\p;-0.0\ \p\p;0.0\ \p\p
+		displayFolder: Financials
+		lineageTag: 71d142cc-4bc8-5d2f-89aa-7a49a66f96b9
+
+	/// Peer benchmark for Financials ROE. Median over all WIG20 financial-track companies for the selected fiscal year (blank when several years are in context); ignores company filters. Only companies that report the metric enter the median (for example NIM covers banks only).
+	measure 'Financials ROE WIG20 Median' =
+			CALCULATE(
+			    MEDIANX(
+			        FILTER(ADDCOLUMNS(FILTER(ALL(Companies), Companies[track] = "financial"), "@v", [Financials ROE]), NOT ISBLANK([@v])),
+			        [@v]
+			    ),
+			    REMOVEFILTERS(Companies)
+			)
+		formatString: 0.0%
+		displayFolder: Financials\WIG20 Median
+		lineageTag: 01cfcf15-2cd0-5b0f-9833-dc4cd8405f9f
+
+	/// Peer benchmark for Financials ROA. Median over all WIG20 financial-track companies for the selected fiscal year (blank when several years are in context); ignores company filters. Only companies that report the metric enter the median (for example NIM covers banks only).
+	measure 'Financials ROA WIG20 Median' =
+			CALCULATE(
+			    MEDIANX(
+			        FILTER(ADDCOLUMNS(FILTER(ALL(Companies), Companies[track] = "financial"), "@v", [Financials ROA]), NOT ISBLANK([@v])),
+			        [@v]
+			    ),
+			    REMOVEFILTERS(Companies)
+			)
+		formatString: 0.0%
+		displayFolder: Financials\WIG20 Median
+		lineageTag: 7669cb1c-7f54-5091-a83c-b23ba11fb57e
+
+	/// Peer benchmark for Equity to Assets. Median over all WIG20 financial-track companies for the selected fiscal year (blank when several years are in context); ignores company filters. Only companies that report the metric enter the median (for example NIM covers banks only).
+	measure 'Equity to Assets WIG20 Median' =
+			CALCULATE(
+			    MEDIANX(
+			        FILTER(ADDCOLUMNS(FILTER(ALL(Companies), Companies[track] = "financial"), "@v", [Equity to Assets]), NOT ISBLANK([@v])),
+			        [@v]
+			    ),
+			    REMOVEFILTERS(Companies)
+			)
+		formatString: 0.0%
+		displayFolder: Financials\WIG20 Median
+		lineageTag: dcc40b11-5777-5b06-b8fc-48464e6b4495
+
+	/// Peer benchmark for NIM. Median over all WIG20 financial-track companies for the selected fiscal year (blank when several years are in context); ignores company filters. Only companies that report the metric enter the median (for example NIM covers banks only).
+	measure 'NIM WIG20 Median' =
+			CALCULATE(
+			    MEDIANX(
+			        FILTER(ADDCOLUMNS(FILTER(ALL(Companies), Companies[track] = "financial"), "@v", [NIM]), NOT ISBLANK([@v])),
+			        [@v]
+			    ),
+			    REMOVEFILTERS(Companies)
+			)
+		formatString: 0.00%
+		displayFolder: Financials\WIG20 Median
+		lineageTag: 92c09491-8d00-5c3e-b934-1d22c628bd4f
+
+	/// Peer benchmark for Cost to Income. Median over all WIG20 financial-track companies for the selected fiscal year (blank when several years are in context); ignores company filters. Only companies that report the metric enter the median (for example NIM covers banks only).
+	measure 'Cost to Income WIG20 Median' =
+			CALCULATE(
+			    MEDIANX(
+			        FILTER(ADDCOLUMNS(FILTER(ALL(Companies), Companies[track] = "financial"), "@v", [Cost to Income]), NOT ISBLANK([@v])),
+			        [@v]
+			    ),
+			    REMOVEFILTERS(Companies)
+			)
+		formatString: 0.0%
+		displayFolder: Financials\WIG20 Median
+		lineageTag: 7d0052e3-a668-5910-905a-9052bf5761e9
+
+	/// Peer benchmark for Cost of Risk. Median over all WIG20 financial-track companies for the selected fiscal year (blank when several years are in context); ignores company filters. Only companies that report the metric enter the median (for example NIM covers banks only).
+	measure 'Cost of Risk WIG20 Median' =
+			CALCULATE(
+			    MEDIANX(
+			        FILTER(ADDCOLUMNS(FILTER(ALL(Companies), Companies[track] = "financial"), "@v", [Cost of Risk]), NOT ISBLANK([@v])),
+			        [@v]
+			    ),
+			    REMOVEFILTERS(Companies)
+			)
+		formatString: 0.00%
+		displayFolder: Financials\WIG20 Median
+		lineageTag: fc9191c3-c9e2-59fb-aeff-3bc25de4ae89
+
+	/// Peer benchmark for Loans to Deposits. Median over all WIG20 financial-track companies for the selected fiscal year (blank when several years are in context); ignores company filters. Only companies that report the metric enter the median (for example NIM covers banks only).
+	measure 'Loans to Deposits WIG20 Median' =
+			CALCULATE(
+			    MEDIANX(
+			        FILTER(ADDCOLUMNS(FILTER(ALL(Companies), Companies[track] = "financial"), "@v", [Loans to Deposits]), NOT ISBLANK([@v])),
+			        [@v]
+			    ),
+			    REMOVEFILTERS(Companies)
+			)
+		formatString: 0.0%
+		displayFolder: Financials\WIG20 Median
+		lineageTag: 94dc71c9-62ea-57c2-9d4b-c9ea5edf59c3
+
+	/// Peer benchmark for Tier 1 Ratio. Median over all WIG20 financial-track companies for the selected fiscal year (blank when several years are in context); ignores company filters. Only companies that report the metric enter the median (for example NIM covers banks only).
+	measure 'Tier 1 Ratio WIG20 Median' =
+			CALCULATE(
+			    MEDIANX(
+			        FILTER(ADDCOLUMNS(FILTER(ALL(Companies), Companies[track] = "financial"), "@v", [Tier 1 Ratio]), NOT ISBLANK([@v])),
+			        [@v]
+			    ),
+			    REMOVEFILTERS(Companies)
+			)
+		formatString: 0.0%
+		displayFolder: Financials\WIG20 Median
+		lineageTag: ba15f39f-587f-5910-9f19-11c08de775f8
+
+	/// Peer benchmark for Total Capital Ratio. Median over all WIG20 financial-track companies for the selected fiscal year (blank when several years are in context); ignores company filters. Only companies that report the metric enter the median (for example NIM covers banks only).
+	measure 'Total Capital Ratio WIG20 Median' =
+			CALCULATE(
+			    MEDIANX(
+			        FILTER(ADDCOLUMNS(FILTER(ALL(Companies), Companies[track] = "financial"), "@v", [Total Capital Ratio]), NOT ISBLANK([@v])),
+			        [@v]
+			    ),
+			    REMOVEFILTERS(Companies)
+			)
+		formatString: 0.0%
+		displayFolder: Financials\WIG20 Median
+		lineageTag: ab155a3d-2173-5d1c-9e5c-ad8404b37261
+
+	/// Last closing price in PLN at the refresh date. Returns a value only when exactly one company is in context.
+	measure 'Last Close' = IF(COUNTROWS(MarketSummary) = 1, SUM(MarketSummary[last_close]))
+		formatString: #,0.00
+		displayFolder: Market
+		lineageTag: 02459464-772e-5d42-b4b5-6e635eb8adf1
+
+	/// Price return from the last close of the previous year to the latest close. Returns a value only when exactly one company is in context.
+	measure 'YTD Return' = IF(COUNTROWS(MarketSummary) = 1, SUM(MarketSummary[return_ytd]))
+		formatString: 0.0%
+		displayFolder: Market
+		lineageTag: 53a53278-f6b9-5202-823c-68e3939029d6
+
+	/// Price return over the last 12 months. Returns a value only when exactly one company is in context.
+	measure '1Y Return' = IF(COUNTROWS(MarketSummary) = 1, SUM(MarketSummary[return_1y]))
+		formatString: 0.0%
+		displayFolder: Market
+		lineageTag: 4e2b4ccf-ee4a-51a3-a9aa-bb47078aa23c
+
+	/// Highest price in the last 52 weeks. Returns a value only when exactly one company is in context.
+	measure '52W High' = IF(COUNTROWS(MarketSummary) = 1, SUM(MarketSummary[high_52w]))
+		formatString: #,0.00
+		displayFolder: Market
+		lineageTag: 4d768eb2-6dc5-5658-898d-63e87f5e2c46
+
+	/// Lowest price in the last 52 weeks. Returns a value only when exactly one company is in context.
+	measure '52W Low' = IF(COUNTROWS(MarketSummary) = 1, SUM(MarketSummary[low_52w]))
+		formatString: #,0.00
+		displayFolder: Market
+		lineageTag: 3d9978a6-5ae1-546f-b35e-8a6fbd2f0fe4
+
+	/// Date of the latest price in the selection.
+	measure 'Last Price Date' = MAX(MarketSummary[last_date])
+		formatString: yyyy-MM-dd
+		displayFolder: Market
+		lineageTag: 1ee6295b-fc90-5582-b137-091377230f4d
+
+	/// Closing price in PLN; the average close when the period spans several days. Returns a value only when exactly one symbol is in context.
+	measure 'Close Price' = IF(DISTINCTCOUNT(PricesDaily[symbol]) = 1, AVERAGE(PricesDaily[close]))
+		formatString: #,0.00
+		displayFolder: Market
+		lineageTag: 5aeca15f-f35f-53dc-9a14-9627b517bc2f
+
+	/// Dividend- and split-adjusted close in PLN; the average when the period spans several days. Returns a value only when exactly one symbol is in context.
+	measure 'Adjusted Close Price' = IF(DISTINCTCOUNT(PricesDaily[symbol]) = 1, AVERAGE(PricesDaily[adj_close]))
+		formatString: #,0.00
+		displayFolder: Market
+		lineageTag: a640f69d-4278-5cf1-a488-eea0af3714d6
+
+	/// NBP mid rate in PLN per one unit of foreign currency; average over the period. Returns a value only when exactly one currency is in context.
+	measure 'FX Mid Rate' = IF(DISTINCTCOUNT(FxDaily[currency]) = 1, AVERAGE(FxDaily[mid]))
+		formatString: 0.0000
+		displayFolder: Market
+		lineageTag: 08bc0976-be54-51c7-808f-8ffa3ab8ba4c
+
+	/// Value of one macro series for one period (units differ by series). Returns a value only when exactly one series-period is in context.
+	measure 'Macro Value' = IF(COUNTROWS(Macro) = 1, SUM(Macro[value]))
+		formatString: #,0.00
+		displayFolder: Market
+		lineageTag: ab04c6c0-d08b-50ba-b81a-3e9f2713906a
+
+	/// Weight in the WIG20 index at the latest stored snapshot; sums over the selected companies.
+	measure 'Index Weight' =
+			VAR _d = CALCULATE(MAX(IndexSnapshots[snapshot_date]), ALL(IndexSnapshots))
+			RETURN
+			CALCULATE(SUM(IndexSnapshots[weight_pct]), IndexSnapshots[snapshot_date] = _d) / 100
+		formatString: 0.0%
+		displayFolder: Market
+		lineageTag: 0b7b5e67-f968-5663-8ddd-5d615ec8e782
+
+	/// Last-twelve-months revenue in PLN m (last full year plus current YTD minus prior-year YTD).
+	measure 'LTM Revenue' = SUM(LTM[revenue])
+		formatString: #,0.0
+		displayFolder: LTM
+		lineageTag: f269bacf-e6a5-532f-bedc-a534049100d9
+
+	/// Last-twelve-months EBITDA in PLN m.
+	measure 'LTM EBITDA' = SUM(LTM[ebitda])
+		formatString: #,0.0
+		displayFolder: LTM
+		lineageTag: 4f510a29-0db0-5678-bac6-de239d921d61
+
+	/// Last-twelve-months net income to owners in PLN m.
+	measure 'LTM Net Income' = SUM(LTM[net_income_parent])
+		formatString: #,0.0
+		displayFolder: LTM
+		lineageTag: 5272ab99-2a6f-5e9f-b6c9-7e48113bebd8
+
+	/// Net debt in PLN m at the latest interim period end of each company. Needs a single company in context: period ends differ by company, so a total across companies is blank.
+	measure 'LTM Net Debt' = IF(HASONEVALUE(LTM[ticker]), SUM(LTM[net_debt]))
+		formatString: #,0.0
+		displayFolder: LTM
+		lineageTag: b751167a-eac0-56e0-a17a-473264bf77b3
+
+	/// Period end date the LTM figures run to.
+	measure 'LTM Period End' = MAX(LTM[period_end])
+		formatString: yyyy-MM-dd
+		displayFolder: LTM
+		lineageTag: ed8db56a-bf10-5618-b11f-75fb53aaa050
+
+	/// Number of data quality findings with severity 'error' in the current selection.
+	measure 'DQ Errors' = COALESCE(CALCULATE(COUNTROWS(DataQuality), DataQuality[severity] = "error"), 0)
+		formatString: #,0
+		displayFolder: Data quality
+		lineageTag: d4b18518-0de5-57de-a1dc-6fa004c212b2
+
+	/// Number of data quality findings with severity 'warning' in the current selection.
+	measure 'DQ Warnings' = COALESCE(CALCULATE(COUNTROWS(DataQuality), DataQuality[severity] = "warning"), 0)
+		formatString: #,0
+		displayFolder: Data quality
+		lineageTag: fe2e53ef-063f-562b-800f-832d0f1f059f
+
+	/// Number of data quality findings with severity 'info' in the current selection.
+	measure 'DQ Info' = COALESCE(CALCULATE(COUNTROWS(DataQuality), DataQuality[severity] = "info"), 0)
+		formatString: #,0
+		displayFolder: Data quality
+		lineageTag: b3c1f02c-7395-538d-ba61-5b452247d8b9
+
+	/// Text of the last refresh, e.g. 'Data Refreshed Through: 2026-12-18'.
+	measure 'Data Refreshed Label' = SELECTEDVALUE(MetaRefresh[label], "Data Refreshed Through: n/a")
+		displayFolder: Meta
+		lineageTag: 760499bb-2513-5017-afd9-49ab02123af1
+
+	/// Time the data engine last wrote the curated files.
+	measure 'Last Refresh Timestamp' = MAX(MetaRefresh[refreshed_at])
+		formatString: yyyy-MM-dd HH:mm
+		displayFolder: Meta
+		lineageTag: 846e476f-bfe0-5ef7-acc3-4ec8d39f1d4e
+
+	/// Version of the wig20_analytics package that produced the data.
+	measure 'Package Version' = SELECTEDVALUE(MetaRefresh[package_version], "n/a")
+		displayFolder: Meta
+		lineageTag: 7a3f5183-473c-56d6-872c-9a40c50aa8c8
+
+	/// Latest fiscal year with full-year statements.
+	measure 'Last Fiscal Year' = MAX(MetaRefresh[last_fiscal_year])
+		formatString: 0
+		displayFolder: Meta
+		lineageTag: 86f34606-dc1c-5faa-9e8a-3c4266a14ca1
+
+	/// Total liabilities in PLN m at year end. Needs a single fiscal year in context.
+	measure 'Total Liabilities' = IF(HASONEVALUE(Years[fiscal_year]), CALCULATE(SUM(Fundamentals[value_pln_m]), Fundamentals[item] = "total_liabilities"))
+		formatString: #,0.0
+		displayFolder: Fundamentals
+		lineageTag: c460b3ee-375e-5b8d-a0bb-50bd5b3f840a
+
+	/// Cash flow from operating activities in PLN m; sums over the selected companies and years.
+	measure 'Operating Cash Flow' = CALCULATE(SUM(Fundamentals[value_pln_m]), Fundamentals[item] = "cfo")
+		formatString: #,0.0
+		displayFolder: Fundamentals
+		lineageTag: 92f767e8-9d74-5827-8377-9f246bac5d43
+
+	/// Capital expenditure in PLN m as reported (sign as in the filing); sums over the selected companies and years.
+	measure 'Capex' = CALCULATE(SUM(Fundamentals[value_pln_m]), Fundamentals[item] = "capex")
+		formatString: #,0.0
+		displayFolder: Fundamentals
+		lineageTag: 7a7b2cc5-3714-5ff2-b0df-fc17e92dc46c
+
+	/// Number of fundamentals values (line items) in context.
+	measure 'Fundamentals Items' = COUNTROWS(Fundamentals)
+		formatString: #,0
+		displayFolder: Data Quality
+		lineageTag: 946abf7b-72d4-5d43-acde-b50d1dbea28e
+
+	/// Number of fundamentals values typed in from annual report PDFs (seed) rather than read from ESEF.
+	measure 'Seeded Items' = CALCULATE(COUNTROWS(Fundamentals), Fundamentals[source] = "seed")
+		formatString: #,0
+		displayFolder: Data Quality
+		lineageTag: 4bb16b14-1a5e-5576-b307-d43c29541aa3
+
+	/// Share of fundamentals values that come from the manual seed.
+	measure 'Seeded Share' = DIVIDE([Seeded Items], [Fundamentals Items])
+		formatString: 0.0%
+		displayFolder: Data Quality
+		lineageTag: 83cbcee7-3e04-5f48-8c87-0bbc95165321
+
+	/// Number of data quality findings in context (all severities).
+	measure 'DQ Findings' = COUNTROWS(DataQuality)
+		formatString: #,0
+		displayFolder: Data Quality
+		lineageTag: 1918032f-419b-5558-9281-013323f16a40
+
+	/// Name of the single selected company, or a prompt when none or several are selected.
+	measure 'Selected Company' = SELECTEDVALUE(Companies[name], "Select one company")
+		displayFolder: Meta
+		lineageTag: 76d2b267-4990-5f44-8a3a-d043167cce85
+
+	/// One-line profile of the single selected company: ticker, track, reporting currency and fiscal year end month.
+	measure 'Company Profile' = IF(HASONEVALUE(Companies[ticker]), SELECTEDVALUE(Companies[ticker]) & "  ·  " & SELECTEDVALUE(Companies[track]) & "  ·  reports in " & SELECTEDVALUE(Companies[report_currency]) & "  ·  fiscal year ends in month " & SELECTEDVALUE(Companies[fy_end_month]))
+		displayFolder: Meta
+		lineageTag: 77f42745-01d9-5eda-9644-25d7a1009b65
+
+	column Value
+		dataType: int64
+		isHidden
+		lineageTag: 9e9f6fbf-7b16-5c11-bf11-af5da7d838b9
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition _Measures = calculated
+		mode: import
+		source = {1}
+

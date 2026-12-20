@@ -1,0 +1,310 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.2.0/schema.json",
+  "name": "pg04Financials",
+  "displayName": "Financials",
+  "displayOption": "FitToWidth",
+  "width": 1280,
+  "height": 3404,
+  "visualInteractions": [
+    {
+      "source": "v004SlicerYear",
+      "target": "v007SparkFinancialsROE",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v004SlicerYear",
+      "target": "v009SparkCosttoIncome",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v004SlicerYear",
+      "target": "v011SparkNIM",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v004SlicerYear",
+      "target": "v013SparkCostofRisk",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v004SlicerYear",
+      "target": "v015SparkTier1Ratio",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v004SlicerYear",
+      "target": "v017SparkLoanstoDeposits",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v004SlicerYear",
+      "target": "v018LineRoe",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v004SlicerYear",
+      "target": "v019Roa",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v004SlicerYear",
+      "target": "v023CostOfRisk",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v004SlicerYear",
+      "target": "v025HeatNim",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v004SlicerYear",
+      "target": "v026HeatCi",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v004SlicerYear",
+      "target": "v028Combined",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v004SlicerYear",
+      "target": "v029Solvency",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v004SlicerYear",
+      "target": "v030KruRoe",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v004SlicerYear",
+      "target": "v031KruLev",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v004SlicerYear",
+      "target": "v032HeatRoe",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v005SlicerCompany",
+      "target": "v021ScatterBanks",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v005SlicerCompany",
+      "target": "v022Capital",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v005SlicerCompany",
+      "target": "v024Ltd",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v005SlicerCompany",
+      "target": "v033Table",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v005SlicerCompany",
+      "target": "v023CostOfRisk",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v005SlicerCompany",
+      "target": "v025HeatNim",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v005SlicerCompany",
+      "target": "v026HeatCi",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v005SlicerCompany",
+      "target": "v028Combined",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v005SlicerCompany",
+      "target": "v029Solvency",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v005SlicerCompany",
+      "target": "v030KruRoe",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v005SlicerCompany",
+      "target": "v031KruLev",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v005SlicerCompany",
+      "target": "v032HeatRoe",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v033Table",
+      "target": "v001Hero",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v033Table",
+      "target": "v002HeroText",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v033Table",
+      "target": "v003Refreshed",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v033Table",
+      "target": "v004SlicerYear",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v033Table",
+      "target": "v005SlicerCompany",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v033Table",
+      "target": "v006KpiFinancialsROE",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v033Table",
+      "target": "v007SparkFinancialsROE",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v033Table",
+      "target": "v008KpiCosttoIncome",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v033Table",
+      "target": "v009SparkCosttoIncome",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v033Table",
+      "target": "v010KpiNIM",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v033Table",
+      "target": "v011SparkNIM",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v033Table",
+      "target": "v012KpiCostofRisk",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v033Table",
+      "target": "v013SparkCostofRisk",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v033Table",
+      "target": "v014KpiTier1Ratio",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v033Table",
+      "target": "v015SparkTier1Ratio",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v033Table",
+      "target": "v016KpiLoanstoDeposits",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v033Table",
+      "target": "v017SparkLoanstoDeposits",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v033Table",
+      "target": "v018LineRoe",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v033Table",
+      "target": "v019Roa",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v033Table",
+      "target": "v020Section",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v033Table",
+      "target": "v021ScatterBanks",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v033Table",
+      "target": "v022Capital",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v033Table",
+      "target": "v023CostOfRisk",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v033Table",
+      "target": "v024Ltd",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v033Table",
+      "target": "v025HeatNim",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v033Table",
+      "target": "v026HeatCi",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v033Table",
+      "target": "v027Section",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v033Table",
+      "target": "v028Combined",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v033Table",
+      "target": "v029Solvency",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v033Table",
+      "target": "v030KruRoe",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v033Table",
+      "target": "v031KruLev",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v033Table",
+      "target": "v032HeatRoe",
+      "type": "NoFilter"
+    }
+  ]
+}

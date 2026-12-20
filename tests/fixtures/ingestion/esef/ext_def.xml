@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<linkbase xmlns="http://www.xbrl.org/2003/linkbase" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <definitionLink xlink:type="extended" xlink:role="http://example.invalid/roles/Anchoring">
+    <loc xlink:type="locator" xlink:href="http://xbrl.ifrs.org/taxonomy/2023-03-23/full_ifrs/full_ifrs-cor_2023-03-23.xsd#ifrs-full_Assets" xlink:label="a"/>
+    <loc xlink:type="locator" xlink:href="http://xbrl.ifrs.org/taxonomy/2023-03-23/full_ifrs/full_ifrs-cor_2023-03-23.xsd#ifrs-full_Revenue" xlink:label="r"/>
+    <loc xlink:type="locator" xlink:href="ext.xsd#ext_CustomMetric" xlink:label="m"/>
+    <loc xlink:type="locator" xlink:href="ext.xsd#my_ext_Foo" xlink:label="f"/>
+    <definitionArc xlink:type="arc" xlink:from="a" xlink:to="m" xlink:arcrole="http://www.esma.europa.eu/xbrl/esef/arcrole/wider-narrower"/>
+    <definitionArc xlink:type="arc" xlink:from="r" xlink:to="f" xlink:arcrole="http://www.esma.europa.eu/xbrl/esef/arcrole/wider-narrower"/>
+    <definitionArc xlink:type="arc" xlink:from="a" xlink:to="r" xlink:arcrole="http://xbrl.org/int/dim/arcrole/domain-member"/>
+  </definitionLink>
+</linkbase>

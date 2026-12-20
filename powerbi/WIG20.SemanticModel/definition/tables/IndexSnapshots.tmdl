@@ -1,0 +1,57 @@
+table IndexSnapshots
+	lineageTag: 5499e834-7896-5b69-845d-078e1f74865f
+
+	column snapshot_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 0839dda6-862a-5db2-b92d-c1378dcdbd1f
+		summarizeBy: none
+		sourceColumn: snapshot_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column instrument
+		dataType: string
+		lineageTag: 9774ead1-63cc-52c4-a1b9-e9faa10696bf
+		summarizeBy: none
+		sourceColumn: instrument
+
+	column isin
+		dataType: string
+		isHidden
+		lineageTag: 5acbb03b-9379-5b55-b744-1c7f3f6e9601
+		summarizeBy: none
+		sourceColumn: isin
+
+	column shares_in_index
+		dataType: int64
+		formatString: #,0
+		lineageTag: 9af10bd1-79d8-5045-8f7c-b6a1fe96cf12
+		summarizeBy: none
+		sourceColumn: shares_in_index
+
+	column package_pln
+		dataType: double
+		formatString: #,0
+		lineageTag: ed9dc47b-bfc3-52a0-b926-d33a276e1004
+		summarizeBy: none
+		sourceColumn: package_pln
+
+	column weight_pct
+		dataType: double
+		formatString: 0.000
+		lineageTag: 20bdbcb8-91f4-5001-88b9-962a4eab5179
+		summarizeBy: none
+		sourceColumn: weight_pct
+
+	partition IndexSnapshots = m
+		mode: import
+		source =
+				let
+				    // exchange data is not redistributed: the GitHub repo has no such file, so that source loads an empty table;
+				    // a local folder must have it (run wig20 refresh), and any read error there still fails the refresh
+				    Source = if Text.StartsWith(DataFolder, "http") then (try Table.Buffer(Parquet.Document(ReadFile("index_snapshots.parquet"))) otherwise #table({"snapshot_date", "instrument", "isin", "shares_in_index", "package_pln", "weight_pct"}, {})) else Parquet.Document(ReadFile("index_snapshots.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"snapshot_date", type date}, {"instrument", type text}, {"isin", type text}, {"shares_in_index", Int64.Type}, {"package_pln", type number}, {"weight_pct", type number}})
+				in
+				    Typed
+

@@ -1,0 +1,37 @@
+table Macro
+	lineageTag: b2c73580-b475-5dfd-8dd0-7266db59aa61
+
+	column series
+		dataType: string
+		lineageTag: 56065044-8c4e-56ef-8f76-07fa356dccd2
+		summarizeBy: none
+		sourceColumn: series
+
+	column period
+		dataType: string
+		lineageTag: c380c597-33ba-5c9f-9dcf-8be794d1f921
+		summarizeBy: none
+		sourceColumn: period
+
+	column value
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 1cb74ceb-8f80-566b-ad60-1c6b4adaf0c3
+		summarizeBy: none
+		sourceColumn: value
+
+	column source
+		dataType: string
+		lineageTag: 1dc3f75b-f7bd-52db-a38a-897b2dc08f0a
+		summarizeBy: none
+		sourceColumn: source
+
+	partition Macro = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(ReadFile("macro.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"series", type text}, {"period", type text}, {"value", type number}, {"source", type text}})
+				in
+				    Typed
+

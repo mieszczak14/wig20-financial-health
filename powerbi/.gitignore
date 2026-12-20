@@ -1,0 +1,6 @@
+# Local Power BI state, never committed
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
+# Schemas downloaded by scripts/build_report.py --validate
+.schemas/

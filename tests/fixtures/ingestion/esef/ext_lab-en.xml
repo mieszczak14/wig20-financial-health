@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<linkbase xmlns="http://www.xbrl.org/2003/linkbase" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xml="http://www.w3.org/XML/1998/namespace">
+  <labelLink xlink:type="extended" xlink:role="http://www.xbrl.org/2003/role/link">
+    <loc xlink:type="locator" xlink:href="ext.xsd#ext_CustomMetric" xlink:label="m"/>
+    <loc xlink:type="locator" xlink:href="ext.xsd#my_ext_Foo" xlink:label="f"/>
+    <loc xlink:type="locator" xlink:href="http://xbrl.ifrs.org/taxonomy/2023-03-23/full_ifrs/full_ifrs-cor_2023-03-23.xsd#ifrs-full_Assets" xlink:label="a"/>
+    <label xlink:type="resource" xlink:label="m_std" xlink:role="http://www.xbrl.org/2003/role/label" xml:lang="en">Custom metric</label>
+    <label xlink:type="resource" xlink:label="m_verbose" xlink:role="http://www.xbrl.org/2003/role/verboseLabel" xml:lang="en">Custom metric (verbose)</label>
+    <label xlink:type="resource" xlink:label="f_std" xlink:role="http://www.xbrl.org/2003/role/label" xml:lang="en">Foo item</label>
+    <label xlink:type="resource" xlink:label="a_std" xlink:role="http://www.xbrl.org/2003/role/label" xml:lang="en">Company-specific assets</label>
+    <labelArc xlink:type="arc" xlink:from="m" xlink:to="m_std" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label"/>
+    <labelArc xlink:type="arc" xlink:from="m" xlink:to="m_verbose" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label"/>
+    <labelArc xlink:type="arc" xlink:from="f" xlink:to="f_std" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label"/>
+    <labelArc xlink:type="arc" xlink:from="a" xlink:to="a_std" xlink:arcrole="http://www.xbrl.org/2003/arcrole/concept-label"/>
+  </labelLink>
+</linkbase>

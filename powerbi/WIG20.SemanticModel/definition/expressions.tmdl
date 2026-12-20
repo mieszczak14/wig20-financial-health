@@ -1,0 +1,12 @@
+expression DataFolder = "https://raw.githubusercontent.com/mieszczak14/wig20-financial-health/main/data/curated/" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 1b82accf-d41b-5ba5-b63c-08c2a7df9470
+
+	annotation PBI_ResultType = Text
+
+/// Reads one curated file from DataFolder: a GitHub raw URL (Web.Contents with a static base, so the
+/// Power BI service can refresh it) or a local folder ending with a backslash.
+expression ReadFile = (file as text) as binary => if Text.StartsWith(DataFolder, "http") then Web.Contents(DataFolder, [RelativePath = file]) else File.Contents(DataFolder & file)
+	lineageTag: 7c1f3a52-5d0e-4b8e-9a61-2f4d8c3e9b17
+
+	annotation PBI_ResultType = Function
+

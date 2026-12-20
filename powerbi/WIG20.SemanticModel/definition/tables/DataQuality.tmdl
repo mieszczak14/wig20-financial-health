@@ -1,0 +1,45 @@
+table DataQuality
+	lineageTag: 0da7ba12-256b-5cc6-b28d-543fd3249661
+
+	column check
+		dataType: string
+		lineageTag: 07bc9e6e-50d0-5d3b-a2cd-ba74193b82b2
+		summarizeBy: none
+		sourceColumn: check
+
+	column severity
+		dataType: string
+		lineageTag: f17fa3ee-8dce-56b2-9670-cde57a38fdf7
+		summarizeBy: none
+		sourceColumn: severity
+
+	column ticker
+		dataType: string
+		isHidden
+		lineageTag: 47d9cd79-71bb-54eb-88a8-3381d23b5ad1
+		summarizeBy: none
+		sourceColumn: ticker
+
+	column fiscal_year
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 233ef39c-7aa1-5e83-a3fb-92d495550362
+		summarizeBy: none
+		sourceColumn: fiscal_year
+
+	column detail
+		dataType: string
+		lineageTag: ada22d9d-01bb-57c4-90fd-10241c02cbf0
+		summarizeBy: none
+		sourceColumn: detail
+
+	partition DataQuality = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(ReadFile("data_quality.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"check", type text}, {"severity", type text}, {"ticker", type text}, {"fiscal_year", Int64.Type}, {"detail", type text}})
+				in
+				    Typed
+

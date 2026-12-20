@@ -1,0 +1,75 @@
+[project]
+name = "wig20-analytics"
+version = "0.1.0"
+description = "Financial health analytics for WIG20 constituents (10Y + YTD), with Power BI auto-refresh."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = [
+    "typer>=0.12",
+    "httpx>=0.27",
+    "pandas>=2.2",
+    "pyarrow>=17",
+    "pandera>=0.22",
+    "openpyxl>=3.1.5",
+]
+
+[project.scripts]
+wig20 = "wig20_analytics.cli:app"
+
+[project.optional-dependencies]
+excel = [
+    "pywin32>=306 ; sys_platform == 'win32'",
+]
+report = [
+    "altair>=5.4",
+    "vl-convert-python>=1.7",
+    "python-docx>=1.1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "ruff>=0.6",
+    "mypy>=1.11",
+    "pandas-stubs>=2.2",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+# typographic minus signs and Polish number spacing are intended in report labels
+"src/wig20_analytics/exporters/report_*.py" = ["RUF001"]
+"tests/test_report.py" = ["RUF001"]
+# embedded Vega-Lite / DAX strings and an en dash in a page label
+"scripts/build_report.py" = ["E501", "RUF001"]
+
+[tool.mypy]
+strict = true
+python_version = "3.12"
+
+[[tool.mypy.overrides]]
+module = ["pyarrow.*", "openpyxl.*", "win32com.*", "pythoncom", "jsonschema.*", "referencing.*", "PIL.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+# pandas-stubs cannot type MultiIndex tuple keys in .loc; tests use them for readable assertions
+module = ["tests.*"]
+disable_error_code = ["index"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[[tool.mypy.overrides]]
+# Altair's chained builders are typed as Any
+module = ["wig20_analytics.exporters.report_charts"]
+disable_error_code = ["no-any-return"]

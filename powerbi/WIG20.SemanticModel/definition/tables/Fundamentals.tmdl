@@ -1,0 +1,90 @@
+table Fundamentals
+	lineageTag: 05a4fcdc-2c62-58f5-a1c0-772510e6c436
+
+	column ticker
+		dataType: string
+		isHidden
+		lineageTag: bbe4c470-d628-5ffe-9bac-602b712e10e5
+		summarizeBy: none
+		sourceColumn: ticker
+
+	column fiscal_year
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 65d7fb97-2bdd-5b66-896a-96de48ec0e46
+		summarizeBy: none
+		sourceColumn: fiscal_year
+
+	column period_end
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 92fd7ed9-d141-5831-ba90-e74e2e8e5cb5
+		summarizeBy: none
+		sourceColumn: period_end
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column item
+		dataType: string
+		lineageTag: e1fa5d0b-d0f5-51e6-9db2-291a010525d8
+		summarizeBy: none
+		sourceColumn: item
+
+	column value_m
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 70fe7720-f6f1-5855-9b4d-7be49bdb3572
+		summarizeBy: none
+		sourceColumn: value_m
+
+	column currency
+		dataType: string
+		lineageTag: 0b651111-baac-5d8c-871e-8655d062346a
+		summarizeBy: none
+		sourceColumn: currency
+
+	column value_pln_m
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 6c598b9b-244d-534f-b0e5-806be8ad7253
+		summarizeBy: none
+		sourceColumn: value_pln_m
+
+	column source
+		dataType: string
+		lineageTag: a94e6f6e-f967-5487-b43b-e3ba20fbb084
+		summarizeBy: none
+		sourceColumn: source
+
+	column source_ref
+		dataType: string
+		isHidden
+		lineageTag: ae481e78-d6bf-584c-a333-456db3561659
+		summarizeBy: none
+		sourceColumn: source_ref
+
+	column source_detail
+		dataType: string
+		isHidden
+		lineageTag: f13d05e9-c245-571e-8ea2-403dc159f9b3
+		summarizeBy: none
+		sourceColumn: source_detail
+
+	column filing_year
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c2f5e24a-a9ca-5be2-8c6a-a7a35dde2a18
+		summarizeBy: none
+		sourceColumn: filing_year
+
+	partition Fundamentals = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(ReadFile("fundamentals.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"ticker", type text}, {"fiscal_year", Int64.Type}, {"period_end", type date}, {"item", type text}, {"value_m", type number}, {"currency", type text}, {"value_pln_m", type number}, {"source", type text}, {"source_ref", type text}, {"source_detail", type text}, {"filing_year", Int64.Type}})
+				in
+				    Typed
+

@@ -1,0 +1,67 @@
+table Date
+	lineageTag: 575e74f7-443d-5ddc-912b-35d32ddbf794
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-MM-dd
+		lineageTag: 7f4cea7b-3019-5cf1-8432-0d827bcf558c
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 3d974972-5f23-58ec-a918-0ab17f3a9bc9
+		summarizeBy: none
+		sourceColumn: Year
+
+	column Quarter
+		dataType: string
+		lineageTag: d23a174f-81cb-546a-a2e6-eee2f3179eb3
+		summarizeBy: none
+		sourceColumn: Quarter
+
+	column 'Month Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: 1275b6b7-21a2-53c2-84f0-85cf6ec2f23d
+		summarizeBy: none
+		sourceColumn: Month Number
+
+	column Month
+		dataType: string
+		lineageTag: 546b61a0-2e9e-52b7-9952-8f741c83bbcb
+		summarizeBy: none
+		sourceColumn: Month
+		sortByColumn: 'Month Number'
+
+	column 'Year Month'
+		dataType: string
+		lineageTag: 4da094df-35ef-5e85-a9df-52ca58eb4a59
+		summarizeBy: none
+		sourceColumn: Year Month
+
+	partition Date = m
+		mode: import
+		source =
+				let
+				    // M for the same reason as Years: no DAX calculated table over tables that relate back to it
+				    Days = List.Transform(
+				        Parquet.Document(ReadFile("fx_daily.parquet"))[date],  // NBP business days cover the price history, and the public repo has no prices
+				        Date.From
+				    ),
+				    First = #date(Date.Year(List.Min(Days)), 1, 1),
+				    Last = #date(Date.Year(List.Max(Days)), 12, 31),
+				    Base = Table.FromColumns({List.Dates(First, Duration.Days(Last - First) + 1, #duration(1, 0, 0, 0))}, type table [Date = date]),
+				    WithYear = Table.AddColumn(Base, "Year", each Date.Year([Date]), Int64.Type),
+				    WithQuarter = Table.AddColumn(WithYear, "Quarter", each "Q" & Text.From(Date.QuarterOfYear([Date])), type text),
+				    WithMonthNo = Table.AddColumn(WithQuarter, "Month Number", each Date.Month([Date]), Int64.Type),
+				    WithMonth = Table.AddColumn(WithMonthNo, "Month", each Date.ToText([Date], "MMM", "en-US"), type text),
+				    WithYearMonth = Table.AddColumn(WithMonth, "Year Month", each Date.ToText([Date], "yyyy-MM"), type text)
+				in
+				    WithYearMonth
+
