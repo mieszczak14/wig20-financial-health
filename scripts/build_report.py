@@ -14,7 +14,6 @@ import sys
 import urllib.error
 import urllib.request
 import uuid
-from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
@@ -2249,7 +2248,7 @@ def tiles(
     return y + h + GAP, out, sparks
 
 
-def cover() -> Page:
+def cover(with_market: bool = False) -> Page:
     p = Page("pg00Home", "Home")
     image(p, "Cover", (0, 0, W, 560), "hero_cover.jpg")
     text = [
@@ -2272,6 +2271,9 @@ def cover() -> Page:
         _card(11, "#FFFFFF", SEMIBOLD),
         container=NO_BOX,
     )
+    # a PBIP stores no data: whoever opens it from GitHub sees empty visuals until one Refresh
+    hint = [para("Empty cards? Click Home > Refresh once to load the data.", "10pt", REGULAR, "#E0E7FF")]
+    p.add("RefreshHint", "textbox", (56, 366, 600, 40), objects=_text(hint), container=NO_BOX)
     # live FY medians on cards that overlap the photo; the sparklines keep all ten years
     y, _, _ = tiles(
         p,
@@ -2286,17 +2288,19 @@ def cover() -> Page:
         note=f"FY{DEFAULT_YEAR} median",
         filters=[in_filter(C("Years", "fiscal_year"), DEFAULT_YEAR)],
     )
-    y = section(p, y, "Explore", "Five views of the index", "")
-    p.add("Navigator", "pageNavigator", (X0, y, CW, 48))
-    y += 64
     pages = [
-        ("Overview", "Medians, weights, heatmaps, macro."),
+        (
+            "Overview",
+            "Medians, heatmaps, macro." if not with_market else "Medians, weights, heatmaps, macro.",
+        ),
         ("Corporates", "One company against its peers."),
         ("DuPont & ROIC", "Where ROE comes from; ROIC vs WACC."),
         ("Financials", "Banks, PZU, KRUK."),
-        ("Market", "Prices, risk, YTD race."),
-    ]
-    for i, ((x, w), (name, desc)) in enumerate(zip(cols(5), pages, strict=True)):
+    ] + ([("Market", "Prices, risk, YTD race.")] if with_market else [])
+    y = section(p, y, "Explore", f"{['Four', 'Five'][with_market]} views of the index", "")
+    p.add("Navigator", "pageNavigator", (X0, y, CW, 48))
+    y += 64
+    for i, ((x, w), (name, desc)) in enumerate(zip(cols(len(pages)), pages, strict=True)):
         paras = [
             para(f"0{i + 1}", "20pt", SEMIBOLD, INDIGO),
             para(name, "13pt", SEMIBOLD, INK),
@@ -2306,14 +2310,16 @@ def cover() -> Page:
     return p
 
 
-def overview() -> Page:
+def overview(with_market: bool = False) -> Page:
     p = Page("pg01Overview", "Overview")
     y = hero(
         p,
         "overview",
         "WIG20 · market overview",
         "The index at a glance",
-        "Peer medians, index weights, ten years of returns.",
+        "Peer medians, index weights, ten years of returns."
+        if with_market
+        else "Peer medians and ten years of returns.",
     )
     s = slicers(p, y, variant=True, years=True, company=None)
     y += SLICER_H + GAP
@@ -2330,7 +2336,12 @@ def overview() -> Page:
         note="Median, 10Y trend",
     )
     p.no_filter(s["year"], *sparks)
+    if with_market:  # index weights and YTD returns come from exchange data the public repo does not ship
+        y = _index_map(p, y)
+    return _overview_rest(p, y, s)
 
+
+def _index_map(p: Page, y: float) -> float:
     y = section(
         p,
         y,
@@ -2382,8 +2393,10 @@ def overview() -> Page:
         spec_bars("YTD Return", "YTD return"),
         [not_blank(C("Companies", "ticker"))],
     )
-    y += 400 + GAP
+    return y + 400 + GAP
 
+
+def _overview_rest(p: Page, y: float, s: dict[str, str]) -> Page:
     y = section(
         p,
         y,
@@ -3375,9 +3388,9 @@ def _theme() -> Json:
     }
 
 
-def _report_json() -> Json:
+def _report_json(heroes: list[str]) -> Json:
     version = {"visual": "1.8.95", "report": "2.0.95", "page": "1.3.95"}
-    images = [{"name": f"hero_{h}.jpg", "path": f"hero_{h}.jpg", "type": "Image"} for h in HEROES]
+    images = [{"name": f"hero_{h}.jpg", "path": f"hero_{h}.jpg", "type": "Image"} for h in heroes]
     return {
         "$schema": f"{FABRIC}{DEF}report/{VERSIONS['report']}/schema.json",
         "themeCollection": {
@@ -3428,18 +3441,19 @@ def _check_defaults() -> None:
         print(f"warning: DEFAULT_YEAR is {DEFAULT_YEAR}, data says {last}", file=sys.stderr)
 
 
-PAGES: list[Callable[[], Page]] = [cover, overview, corporates, returns, financials, market]
-
-
-def build(report: Path = REPORT) -> None:
+def build(report: Path = REPORT, with_market: bool = False) -> None:
+    """Public report (default): no Market page and no index weights or YTD returns, because the repo does not ship
+    exchange data. with_market=True writes the full local report (open_powerbi_local.ps1 builds it into powerbi/.local)."""
     _check_defaults()
-    pages = [make() for make in PAGES]
+    pages = [cover(with_market), overview(with_market), corporates(), returns(), financials()]
+    pages += [market()] if with_market else []
     d = report / "definition"
     shutil.rmtree(d / "pages", ignore_errors=True)
     dump(
         d / "version.json", {"$schema": f"{FABRIC}{DEF}versionMetadata/1.0.0/schema.json", "version": "2.0.0"}
     )
-    dump(d / "report.json", _report_json())
+    heroes = [h for h in HEROES if with_market or h != "market"]
+    dump(d / "report.json", _report_json(heroes))
     dump(
         d / "pages" / "pages.json",
         {
@@ -3452,7 +3466,7 @@ def build(report: Path = REPORT) -> None:
         p.write(d / "pages")
     res = report / "StaticResources" / "RegisteredResources"
     dump(res / "WIG20Light.json", _theme())
-    for h in HEROES:
+    for h in heroes:
         src = ASSETS / f"hero_{h}.jpg"
         assert src.exists(), f"missing {src}: run uv run --with pillow python scripts/make_heroes.py"
         shutil.copyfile(src, res / src.name)
@@ -3519,4 +3533,6 @@ def validate() -> int:
 if __name__ == "__main__":
     if "--validate" in sys.argv:
         sys.exit(validate())
-    build()
+    # --market --out DIR: full local report with the Market page (needs local prices); default: the tracked public report
+    out = Path(sys.argv[sys.argv.index("--out") + 1]) if "--out" in sys.argv else REPORT
+    build(out, with_market="--market" in sys.argv)

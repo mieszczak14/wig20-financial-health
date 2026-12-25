@@ -1,6 +1,6 @@
 # WIG20 semantic model notes
 Open `WIG20.pbip` in Power BI Desktop. Model: TMDL in `WIG20.SemanticModel/definition/`. Report: PBIR in
-`WIG20.Report/definition/`, six pages written by `scripts/build_report.py` (Deneb Vega-Lite specs live inside that script).
+`WIG20.Report/definition/`, five pages (six with `--market`, local only) written by `scripts/build_report.py` (Deneb Vega-Lite specs live inside that script).
 
 ## Source and DataFolder
 Every fact table is one M partition: `Parquet.Document(ReadFile("<file>.parquet"))` plus explicit column types. `ReadFile`
@@ -11,9 +11,10 @@ work on local files, set `DataFolder` to your checkout's `data\curated\` folder 
 > Edit parameters, or the single line in `expressions.tmdl` (close Desktop first).
 
 PricesDaily, MarketSummary and IndexSnapshots come from exchange data that the repo does not redistribute. Their partitions
-fall back to an empty table when DataFolder is a URL, so from GitHub they load empty (Market page and the Index Weight /
-YTD Return visuals on Overview blank, Beta and WACC
-still filled from `wacc.parquet`), and with a local folder after `wig20 refresh` they load in full.
+fall back to an empty table when DataFolder is a URL, so from GitHub they load empty (Beta and WACC still filled from `wacc.parquet`), and with a local folder after
+`wig20 refresh` they load in full. The tracked report therefore has five pages and no price visuals;
+`build_report.py --market --out DIR` writes the full six-page report (Market page, Index Weight and YTD Return on
+Overview) for a local copy.
 
 ## Tables (17)
 | Table | Kind | Key / role |

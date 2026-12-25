@@ -68,11 +68,6 @@
           "name": "hero_financials.jpg",
           "path": "hero_financials.jpg",
           "type": "Image"
-        },
-        {
-          "name": "hero_market.jpg",
-          "path": "hero_market.jpg",
-          "type": "Image"
         }
       ]
     }

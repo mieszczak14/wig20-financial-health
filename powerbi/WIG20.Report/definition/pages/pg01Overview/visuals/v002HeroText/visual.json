@@ -43,7 +43,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Peer medians, index weights, ten years of returns.",
+                    "value": "Peer medians and ten years of returns.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "11pt",

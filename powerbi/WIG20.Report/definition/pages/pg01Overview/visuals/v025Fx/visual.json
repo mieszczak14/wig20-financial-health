@@ -1,0 +1,170 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "v025Fx",
+  "position": {
+    "x": 24,
+    "y": 2440,
+    "z": 24,
+    "height": 300,
+    "width": 1232,
+    "tabOrder": 24
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Date"
+                    }
+                  },
+                  "Property": "Date"
+                }
+              },
+              "queryRef": "Date.Date",
+              "nativeQueryRef": "Date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FxDaily"
+                    }
+                  },
+                  "Property": "currency"
+                }
+              },
+              "queryRef": "FxDaily.currency",
+              "nativeQueryRef": "currency"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "FX Mid Rate"
+                }
+              },
+              "queryRef": "_Measures.FX Mid Rate",
+              "nativeQueryRef": "FX Mid Rate"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vegaLite'"
+                }
+              }
+            },
+            "renderMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'canvas'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"$schema\":\"https://vega.github.io/schema/vega-lite/v5.json\",\"data\":{\"name\":\"dataset\"},\"width\":\"container\",\"height\":\"container\",\"transform\":[{\"calculate\":\"toDate(datum[''Date''])\",\"as\":\"day\"},{\"calculate\":\"time(datum.day)\",\"as\":\"ts\"},{\"filter\":\"datum[''FX Mid Rate''] != null\"},{\"joinaggregate\":[{\"op\":\"max\",\"field\":\"ts\",\"as\":\"last_ts\"}]},{\"filter\":\"datum.ts >= datum.last_ts - 157788000000\"}],\"mark\":{\"type\":\"line\",\"strokeWidth\":1.6},\"encoding\":{\"x\":{\"field\":\"day\",\"type\":\"temporal\",\"axis\":{\"title\":null,\"format\":\"%Y\",\"grid\":false}},\"y\":{\"field\":\"FX Mid Rate\",\"type\":\"quantitative\",\"scale\":{\"zero\":false},\"axis\":{\"title\":\"PLN per unit\",\"format\":\".2f\"}},\"color\":{\"field\":\"currency\",\"type\":\"nominal\",\"scale\":{\"domain\":[\"EUR\",\"USD\",\"CHF\"],\"range\":[\"#4F46E5\",\"#EB6834\",\"#1BAF7A\"]},\"legend\":{\"title\":null}},\"tooltip\":[{\"field\":\"currency\",\"type\":\"nominal\",\"title\":\"Currency\"},{\"field\":\"day\",\"type\":\"temporal\",\"title\":\"Date\",\"format\":\"%Y-%m-%d\"},{\"field\":\"FX Mid Rate\",\"type\":\"quantitative\",\"title\":\"NBP mid\",\"format\":\".4f\"}]}}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"font\":\"Segoe UI\",\"view\":{\"stroke\":null},\"axis\":{\"labelFontSize\":10,\"titleFontSize\":10,\"labelColor\":\"#1F2937\",\"titleColor\":\"#6B7280\",\"gridColor\":\"#E5E7EB\",\"domainColor\":\"#9CA3AF\",\"tickColor\":\"#9CA3AF\",\"titleFontWeight\":\"normal\"},\"legend\":{\"orient\":\"top\",\"labelFontSize\":10,\"titleFontSize\":10,\"labelColor\":\"#1F2937\",\"symbolSize\":60},\"header\":{\"labelFontSize\":11,\"labelFontWeight\":\"bold\",\"labelColor\":\"#1F2937\",\"title\":null}}'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "locale": {
+              "expr": {
+                "Literal": {
+                  "Value": "'en-US'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dataLimit": [
+        {
+          "properties": {
+            "override": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'NBP mid rates, last five years'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'NBP mid rates, last five years'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

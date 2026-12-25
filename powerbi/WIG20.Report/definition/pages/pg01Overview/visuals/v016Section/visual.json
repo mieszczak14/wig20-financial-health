@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "INDEX MAP",
+                    "value": "RISK AND RETURN",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "8pt",
@@ -31,7 +31,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Who moves the WIG20",
+                    "value": "Leverage, returns and efficiency",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "15pt",
@@ -43,7 +43,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Latest GPW weights and YTD returns.",
+                    "value": "Dashed lines: WIG20 medians.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10pt",

@@ -219,7 +219,7 @@ Grain: one row per ticker with interim data in `data/seed/quarterly_seed.csv`. P
 
 ## macro
 
-Grain: series, period. One long table for the macro series used by WACC, the report and the Market page. `source` names the dataset. The refresh keeps the previous version of the table if a source is down.
+Grain: series, period. One long table for the macro series used by WACC, the report and the local Market page. `source` names the dataset. The refresh keeps the previous version of the table if a source is down.
 
 | Column | Type | Meaning |
 |---|---|---|
@@ -300,7 +300,7 @@ Contract: key unique, `close` and `adj_close` above zero, `volume` not negative.
 
 > **Local only.** Derived from `prices_daily`, so it follows the same restriction.
 
-Grain: one row per symbol. Produced by `market.price_summary`. Feeds the Market page.
+Grain: one row per symbol. Produced by `market.price_summary`. Feeds the Market page of the local full report (not in the published report).
 
 | Column | Type | Meaning | Unit |
 |---|---|---|---|

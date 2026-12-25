@@ -4,7 +4,7 @@
   "displayName": "Overview",
   "displayOption": "FitToWidth",
   "width": 1280,
-  "height": 3280,
+  "height": 2780,
   "visualInteractions": [
     {
       "source": "v005SlicerYear",
@@ -33,27 +33,27 @@
     },
     {
       "source": "v005SlicerYear",
-      "target": "v024HeatRoe",
+      "target": "v020HeatRoe",
       "type": "NoFilter"
     },
     {
       "source": "v005SlicerYear",
-      "target": "v025HeatFinRoe",
+      "target": "v021HeatFinRoe",
       "type": "NoFilter"
     },
     {
       "source": "v005SlicerYear",
-      "target": "v026Medians",
+      "target": "v022Medians",
       "type": "NoFilter"
     },
     {
       "source": "v005SlicerYear",
-      "target": "v028Macro",
+      "target": "v024Macro",
       "type": "NoFilter"
     },
     {
       "source": "v005SlicerYear",
-      "target": "v029Fx",
+      "target": "v025Fx",
       "type": "NoFilter"
     }
   ]

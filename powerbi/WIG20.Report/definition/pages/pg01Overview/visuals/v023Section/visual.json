@@ -3,7 +3,7 @@
   "name": "v023Section",
   "position": {
     "x": 24,
-    "y": 1524,
+    "y": 1910,
     "z": 22,
     "height": 78,
     "width": 1232,
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "TEN-YEAR VIEW",
+                    "value": "MACRO BACKDROP",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "8pt",
@@ -31,7 +31,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Profitability heatmap, 2016 to 2025",
+                    "value": "The Polish economy behind the numbers",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "15pt",
@@ -43,7 +43,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Empty cells: no data.",
+                    "value": "Eurostat, NBP, GUS.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10pt",

@@ -14,7 +14,7 @@ How healthy are the twenty companies in Poland's WIG20 index, and how has that c
 |---|---|---|
 | Data engine | Downloads filings, FX and macro data, maps them to about 30 line items, computes the ratios, validates everything with Pandera, writes Parquet | `src/wig20_analytics/` |
 | Excel Master | Live formulas over the same data, recalculated by Excel and checked cell by cell against the engine | `wig20 excel` |
-| Power BI | TMDL model with a Reported / Lease-adjusted switch, six report pages with Deneb (Vega-Lite) charts | `powerbi/WIG20.pbip` |
+| Power BI | TMDL model with a Reported / Lease-adjusted switch, five report pages with Deneb (Vega-Lite) charts | `powerbi/WIG20.pbip` |
 | Reports | DOCX + PDF in English and Polish; every number in the text comes from the data, none is typed by hand | `wig20 report` |
 | Automation | CI on pushes to main and pull requests (ruff, mypy --strict, pytest, data contracts, model check); data refresh every weekday after the session | `.github/workflows/` |
 
@@ -22,7 +22,7 @@ Every corporate metric comes in two versions: as reported, and with IFRS 16 leas
 
 ## Quick start
 
-**Just the report.** Open `powerbi/WIG20.pbip` in Power BI Desktop and click Refresh. The model reads the Parquet files from this repo's `data/curated/` over HTTPS; if Desktop asks for credentials, choose Anonymous. Price-based visuals stay empty in this mode: the Market page and the index-weight and YTD-return visuals on Overview (see below).
+**Just the report.** Open `powerbi/WIG20.pbip` in Power BI Desktop and click Refresh. The model reads the Parquet files from this repo's `data/curated/` over HTTPS; if Desktop asks for credentials, choose Anonymous. The published report has five pages and no price-based visuals, because the repo does not ship prices or index weights (see below). After a local `wig20 refresh`, `uv run python scripts/build_report.py --market --out <copy>\WIG20.Report` adds the Market page and the index-weight and YTD-return visuals to a copy of `powerbi/` whose `DataFolder` points at your `data\curated\`.
 
 **The whole pipeline** (Python 3.12+, [uv](https://docs.astral.sh/uv/)):
 
@@ -38,7 +38,7 @@ To point Power BI at your local run, set the `DataFolder` parameter to your `dat
 
 ## Data and licensing
 
-Company figures come from public regulatory filings (ESEF packages and annual reports) and macro series from NBP, Eurostat and GUS, all of which can be republished with attribution. Daily share prices and index weights are a different matter. The exchange's market-data policy requires a licence for any further distribution, and the free price APIs forbid redistribution in their terms. So `wig20 refresh` still downloads prices for local use, and the repo publishes only figures that do not reproduce them: one beta and one WACC per company-year in `wacc.parquet`. `prices_daily`, `market_summary` and `index_snapshots` are git-ignored, and Power BI loads them empty from GitHub and in full from a local refresh. Details and sources are in [docs/data_sources.md](docs/data_sources.md).
+Company figures come from public regulatory filings (ESEF packages and annual reports) and macro series from NBP, Eurostat and GUS, all of which can be republished with attribution. Daily share prices and index weights are a different matter. The exchange's market-data policy requires a licence for any further distribution, and the free price APIs forbid redistribution in their terms. So `wig20 refresh` still downloads prices for local use, and the repo publishes only figures that do not reproduce them: one beta and one WACC per company-year in `wacc.parquet`. `prices_daily`, `market_summary` and `index_snapshots` are git-ignored. The published Power BI report leaves out the Market page; the model still has the tables, which load empty from GitHub and in full from a local refresh. Details and sources are in [docs/data_sources.md](docs/data_sources.md).
 
 WIG20 is a trademark of GPW Benchmark, used here only to name the index. This project is not affiliated with GPW, GPW Benchmark or any data provider, and nothing in it is investment advice.
 
@@ -104,7 +104,7 @@ uv run wig20 validate    # re-check the curated files against their contracts
 
 ### Report pages
 
-The report has six pages: Home (live FY medians and navigation), Overview, Corporates, DuPont & ROIC, Financials and Market. Charts are Deneb (Vega-Lite) visuals; Deneb is a free certified AppSource visual that the report references, the spread column on the ROIC page is an SVG measure, and the theme is `StaticResources/RegisteredResources/WIG20Light.json`. Slicers sit in the top row: Fiscal year (default 2025) on the four fundamentals pages, Variant on Overview, Corporates and DuPont & ROIC, and a Company slicer on Corporates, DuPont & ROIC and Financials (limited to the page's track) and on Market (all 20 companies). Don't edit the pages in Desktop: `uv run python scripts/build_report.py` rewrites `definition/pages/` on every run, so change the script and rerun it with Desktop closed. Adding `--validate` (with `uv run --with jsonschema`) checks every file against the published PBIR schemas. Banner photos are from Wikimedia Commons; authors and licences are in `powerbi/assets_src/LICENSE.md`.
+The published report has five pages: Home (live FY medians and navigation), Overview, Corporates, DuPont & ROIC and Financials. The local full report (`--market`) adds a sixth, Market. Charts are Deneb (Vega-Lite) visuals; Deneb is a free certified AppSource visual that the report references, the spread column on the ROIC page is an SVG measure, and the theme is `StaticResources/RegisteredResources/WIG20Light.json`. Slicers sit in the top row: Fiscal year (default 2025) on the four fundamentals pages, Variant on Overview, Corporates and DuPont & ROIC, and a Company slicer on Corporates, DuPont & ROIC and Financials (limited to the page's track) and on the local Market page (all 20 companies). Don't edit the pages in Desktop: `uv run python scripts/build_report.py` rewrites `definition/pages/` on every run, so change the script and rerun it with Desktop closed. Adding `--validate` (with `uv run --with jsonschema`) checks every file against the published PBIR schemas. Banner photos are from Wikimedia Commons; authors and licences are in `powerbi/assets_src/LICENSE.md`.
 
 ## Executive reports (DOCX)
 
